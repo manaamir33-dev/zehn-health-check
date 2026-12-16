@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zehn Marketing Health Check</title>
+<meta name="claude:search" content="A free marketing health check from Zehn, a marketing consultancy. A business owner answers 12 short questions in Arabic or English about positioning, offer, brand and content, ads, sales and numbers, then gets a score out of 100, a verdict, the weakest areas and a WhatsApp button to request the full diagnosis. Dark charcoal page with an animated strategy board of pins and red threads. Also called a marketing audit quiz, a self-assessment or a diagnostic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&family=Outfit:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{/* Decision room: one column, strategy board on top, the conversation below it */
+--ink:#1b1917;--ink2:#242019;--ink3:#2b2621;--cream:#efe7d8;--stone:#9b9389;--ox:#7a1e2b;--ox2:#a8323f;--red:#b33a47;--amber:#c49a5c;--line:rgba(239,231,216,.12);
+--fd:'Cormorant Garamond',Georgia,'Times New Roman',serif;--fa:'Noto Naskh Arabic','Geeza Pro','Times New Roman',serif;--fb:'Source Sans 3',system-ui,sans-serif;--fl:'Outfit',system-ui,sans-serif;color-scheme:dark}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.5 var(--fb);-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top)}
+[lang=ar]{font-family:var(--fa)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+h1,h2,h3{text-wrap:balance;margin:0}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 4px 14px}
+.mark{font:700 27px/1 var(--fl);letter-spacing:-.025em;text-decoration:none}
+.mark span{color:var(--ox2)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.lang button{padding:5px 12px;border-radius:999px;font:600 13.5px/1.2 var(--fb);color:var(--stone);transition:background .2s,color .2s}
+.lang button[lang=ar]{font-family:var(--fa);font-size:14px}
+.lang button.on{background:var(--cream);color:var(--ink)}
+.ctrls{display:flex;align-items:center;gap:8px}
+.snd{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--cream);transition:border-color .2s,color .2s}
+.snd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.snd .sp{fill:currentColor;stroke:none}
+.snd.off{color:var(--stone)}
+.snd.off .w1,.snd.off .w2{display:none}
+.snd:not(.off) .x{display:none}
+</style>
+<header class="top">
+  <a class="mark" href="#" aria-label="Zehn">Zehn<span>.</span></a>
+  <div class="ctrls">
+    <button id="snd" class="snd" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4 9v6h4l5 4V5L8 9H4z"></path><path class="w1" d="M16 9.5a3.5 3.5 0 0 1 0 5"></path><path class="w2" d="M18.6 6.8a7 7 0 0 1 0 10.4"></path><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"></path></svg></button>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lAr" class="on" lang="ar" type="button">عربي</button>
+      <button id="lEn" type="button">EN</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.board{position:relative;height:clamp(220px,34vh,300px);border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#1d1a18}
+.board canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1s ease}
+.board canvas.on{opacity:1}
+.board::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% -12%,rgba(239,225,200,.13),transparent 70%);animation:breathe 7s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{50%{opacity:.45}}
+.ripple{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:1.5px solid var(--ox2);opacity:0;pointer-events:none}
+.ripple.go{animation:rip 1.7s cubic-bezier(.1,.6,.3,1) both}
+@keyframes rip{0%{transform:scale(.3);opacity:.9}100%{transform:scale(7.5);opacity:0}}
+.score{position:absolute;left:50%;top:50%;width:164px;height:164px;transform:translate(-50%,-50%);opacity:0;transition:opacity .5s}
+.score.show{opacity:1}
+.score svg{width:100%;height:100%;transform:rotate(-90deg)}
+.score .track{fill:rgba(29,26,24,.94);stroke:rgba(239,231,216,.12);stroke-width:4}
+.score .ring{fill:none;stroke:var(--cream);stroke-width:4;stroke-linecap:round;stroke-dasharray:439.8;stroke-dashoffset:439.8;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}
+.score .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3px;font:600 56px/1 var(--fd);letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums}
+.score .num small{font:500 15px/1 var(--fb);color:var(--stone);margin-top:24px}
+</style>
+<div class="board" id="boardBox">
+  <canvas id="board" aria-hidden="true"></canvas>
+  <div class="ripple" id="ripple"></div>
+  <div class="score" id="score" hidden>
+    <svg viewBox="0 0 160 160" aria-hidden="true"><circle class="track" cx="80" cy="80" r="70"></circle><circle class="ring" id="ring" cx="80" cy="80" r="70"></circle></svg>
+    <div class="num"><b id="snum">0</b><small>/100</small></div>
+  </div>
+</div>
+
+<style>
+.panel{margin-top:20px;position:relative}
+.screen{animation:in .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+#start h1{font:600 clamp(36px,9.5vw,46px)/1.05 var(--fd);letter-spacing:-.005em}
+.lead{margin:14px 0 0;font-size:18px;line-height:1.6}
+.lead[lang=ar]{font-size:20px;line-height:1.85;font-weight:500}
+.areas{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--stone);font-size:15px}
+.areas[lang=ar]{font-size:16px}
+.areas li{display:flex;align-items:center;gap:8px}
+.areas li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ox2)}
+.btn{display:block;width:100%;box-sizing:border-box;margin-top:26px;padding:16px 18px;border-radius:12px;background:var(--cream);color:var(--ink);font:600 17px/1.2 var(--fb);letter-spacing:.01em;text-align:center;text-decoration:none;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.btn:active{transform:translateY(0)}
+.fine{margin:14px 0 0;color:var(--stone);font-size:13.5px;line-height:1.5}
+</style>
+<main class="panel" id="panel">
+  <section id="start" class="screen">
+    <h1>Marketing Health Check</h1>
+    <p class="lead" id="lead" lang="ar" dir="rtl">12 سؤال في 3 دقايق. تعرف فين بيضيع مجهودك في التسويق، وإيه اللي يستاهل يتصلح الأول.</p>
+    <ul class="areas" id="areasList" lang="ar" dir="rtl"><li>التموضع</li><li>العرض والسعر</li><li>البراند والمحتوى</li><li>الإعلانات والوصول</li><li>السيلز والتحويل</li><li>الأرقام والولاء</li></ul>
+    <button id="go" class="btn" type="button">Start the check</button>
+    <p class="fine" id="fine">Free. No sign-up. Nothing leaves your phone until you choose to send it.</p>
+  </section>
+
+<style>
+.prog{height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--cream);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.qmeta{display:flex;justify-content:space-between;margin:12px 0 18px;font:500 14px/1.2 var(--fb);color:var(--stone)}
+.qmeta b{font-weight:500;color:var(--cream)}
+#qt{font-size:23px;line-height:1.75;font-weight:600}
+#qt[lang=en]{font:600 27px/1.3 var(--fd)}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:start;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--ink2);font-size:16.5px;line-height:1.6;transition:border-color .2s,background .2s,transform .15s}
+.opts[lang=ar] .opt{font-size:17.5px;line-height:1.7}
+.opt:hover{border-color:rgba(239,231,216,.3)}
+.opt i{flex:0 0 18px;height:18px;border-radius:50%;border:1.5px solid var(--stone);margin-top:5px;box-sizing:border-box;transition:background .2s,border-color .2s}
+.opt.sel{border-color:var(--ox2);background:#2a2023;transform:scale(1.01)}
+.opt.sel i{border-color:var(--ox2);background:radial-gradient(circle at 35% 32%,#d8707c,var(--ox2) 55%);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--stone);font-size:13.5px}
+.link{color:var(--stone);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.link:hover{color:var(--cream)}
+.q-in{animation:qin .38s cubic-bezier(.2,.7,.2,1) both}
+@keyframes qin{from{opacity:0;transform:translateX(var(--dx,14px))}}
+</style>
+  <section id="quiz" class="screen" hidden>
+    <div class="prog"><i id="bar"></i></div>
+    <div class="qmeta"><span id="qn">Question 1 of 12</span><b id="qa">Positioning</b></div>
+    <div id="qbody">
+      <h2 id="qt" lang="ar" dir="rtl"></h2>
+      <div id="opts" class="opts" lang="ar" dir="rtl" role="group"></div>
+    </div>
+    <div class="qnav"><button id="back" class="link" type="button">Back</button><span id="hint">Tap one. Keys 1, 2, 3 work too.</span></div>
+  </section>
+
+<style>
+#result.wait > *{opacity:0}
+#result.seq > *{animation:in .6s cubic-bezier(.2,.7,.2,1) both}
+#result.seq > :nth-child(1){animation-delay:.1s}#result.seq > :nth-child(2){animation-delay:.25s}#result.seq > :nth-child(3){animation-delay:.6s}#result.seq > :nth-child(4){animation-delay:.7s}#result.seq > :nth-child(5){animation-delay:1.05s}#result.seq > :nth-child(6){animation-delay:1.15s}#result.seq > :nth-child(7){animation-delay:1.5s}#result.seq > :nth-child(8){animation-delay:1.8s}
+.based{margin:0;color:var(--stone);font-size:13.5px}
+.verdict{margin-top:8px}
+.band{font:600 38px/1.05 var(--fd)}
+.verdict p{margin:8px 0 0;font-size:17px;line-height:1.6}
+.verdict p[lang=ar]{font-size:19px;line-height:1.85;font-weight:500}
+.h{margin:28px 0 8px;font:600 15px/1.2 var(--fb);color:var(--stone)}
+.ares{list-style:none;margin:0;padding:0}
+.ares li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.ares .lab{display:flex;flex-direction:column;gap:2px;text-align:start}
+.ares .nm{font-size:16.5px}
+.ares[lang=ar] .nm{font-size:17.5px}
+.ares .st{font-size:13px;color:var(--stone)}
+.segs{display:flex;gap:4px;flex:0 0 auto}
+.segs i{width:20px;height:6px;border-radius:3px;background:var(--line);transition:background .4s}
+.segs i.f{background:var(--cream)}
+.segs.w i.f{background:var(--red)}
+.segs.l i.f{background:var(--amber)}
+.teasers{display:flex;flex-direction:column;gap:10px}
+.tz{padding:14px 16px;border-radius:12px;background:var(--ink2);border-inline-start:2px solid var(--ox2)}
+.tz b{display:block;font-weight:700;margin-bottom:4px;font-size:16.5px}
+.tz p{margin:0;font-size:15.5px;line-height:1.7;opacity:.92}
+.teasers[lang=ar] .tz p{font-size:16.5px;line-height:1.85}
+.locked{margin-top:24px;padding:18px 18px 20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--ink2),#1e1a17)}
+.lockHead{display:flex;align-items:center;justify-content:space-between;font:600 23px/1.2 var(--fd)}
+.lockHead svg{width:16px;height:16px;stroke:var(--stone);fill:none;stroke-width:1.8}
+.blur{margin:14px 0 0;padding-left:20px;color:var(--stone);font-size:15px;line-height:1.7;filter:blur(5px);user-select:none;pointer-events:none}
+.unlock{margin:14px 0 0;font-size:14.5px;color:var(--stone);line-height:1.6}
+.btn.ox{background:var(--ox);color:var(--cream);margin-top:16px}
+.btn.ox:hover{background:#86222f}
+#again{display:block;margin:22px auto 0}
+.foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--stone);font-size:13px;line-height:1.6}
+.foot b{font:700 16px/1 var(--fl);color:var(--cream);letter-spacing:-.02em}
+.foot b span{color:var(--ox2)}
+</style>
+  <section id="result" class="screen" hidden>
+    <p class="based" id="based">Based on your 12 answers</p>
+    <div class="verdict"><span class="band" id="band"></span><p id="vtext" lang="ar" dir="rtl"></p></div>
+    <h3 class="h" id="standH">Where you stand</h3>
+    <ul class="ares" id="ares" lang="ar" dir="rtl"></ul>
+    <h3 class="h" id="leakH">Where it leaks</h3>
+    <div class="teasers" id="teasers" lang="ar" dir="rtl"></div>
+    <div class="locked">
+      <div class="lockHead"><span id="lockT">Your next 3 moves</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div>
+      <ol class="blur" aria-hidden="true"><li>Rewrite the one sentence the whole team repeats to every lead.</li><li>Collapse the service list into one named offer with a price.</li><li>Set a one-hour reply rule and a four-step follow-up.</li></ol>
+      <p class="unlock" id="unlock">Unlocked in a short WhatsApp conversation with Mana, Zehn's founder.</p>
+      <a id="wa" class="btn ox" href="https://wa.me/" target="_blank" rel="noopener">Send my result on WhatsApp</a>
+    </div>
+    <button id="again" class="link" type="button">Start over</button>
+  </section>
+</main>
+<footer class="foot"><b>Zehn<span>.</span></b><br>Marketing consultancy for business owners in Egypt, Saudi Arabia and the UAE.</footer>
+</div>
+
+<script>
+/* ---------- content ---------- */
+const WA_NUMBER = ""; // Zehn's WhatsApp number, international format without + (e.g. 2010XXXXXXXX)
+const AREAS = [
+  {ar:"التموضع",en:"Positioning"},
+  {ar:"العرض والسعر",en:"Offer and pricing"},
+  {ar:"البراند والمحتوى",en:"Brand and content"},
+  {ar:"الإعلانات والوصول",en:"Ads and reach"},
+  {ar:"السيلز والتحويل",en:"Sales and conversion"},
+  {ar:"الأرقام والولاء",en:"Numbers and loyalty"}
+];
+// each option: [text, points] where 2 = healthy, 0 = problem
+const Q = [
+  {a:0, ar:{q:"لو عميل سألك: «ليه أتعامل معاك إنت مش مع غيرك؟»، هتقول له إيه؟", o:[["عندي جملة واحدة واضحة، والفريق كله بيقولها.",2],["عندي إجابة، بس بتتغير مع كل عميل.",1],["جودة وسعر وخبرة، زي الكل.",0]]},
+        en:{q:"If a client asked, \u201cWhy should I deal with you and not someone else?\u201d, what would you say?", o:[["One clear sentence, and the whole team says it.",2],["I have an answer, but it changes with every client.",1],["Quality, price, experience. Like everyone.",0]]}},
+  {a:0, ar:{q:"لو طلبت منك توصف لي عميلك المثالي، هتوصفه إزاي؟", o:[["أي حد يقدر يدفع.",0],["عارف نوع الناس بشكل عام.",1],["عارف هو مين بالظبط، ومشكلته إيه، وبيشتري ليه.",2]]},
+        en:{q:"If I asked you to describe your ideal client, how would you describe them?", o:[["Anyone who can pay.",0],["I know the type of people, roughly.",1],["I know exactly who they are, their problem, and why they buy.",2]]}},
+  {a:1, ar:{q:"لو حد سألك: «بتقدم إيه بالظبط؟»، تقدر تشرحه في دقيقة؟", o:[["أيوه. نتيجة واضحة، ومدة، وسعر.",2],["عندي خدمات كتير، والعميل بيختار منها.",1],["كل حالة ليها سعر، ومفيش عرض ثابت.",0]]},
+        en:{q:"If someone asked, \u201cWhat exactly do you offer?\u201d, could you explain it in a minute?", o:[["Yes. A clear result, a timeframe, a price.",2],["We have many services, and the client picks.",1],["Every case has its own price. No fixed offer.",0]]}},
+  {a:1, ar:{q:"لما العميل بيسمع السعر، بيعمل إيه غالبًا؟", o:[["بيفهم القيمة وبيكمل.",2],["بيفاصل وبيقارن بغيري.",1],["بيختفي.",0]]},
+        en:{q:"When a client hears your price, what do they usually do?", o:[["They see the value and move on.",2],["They negotiate and compare.",1],["They disappear.",0]]}},
+  {a:2, ar:{q:"لو شيلنا اللوجو من بوستاتك، الناس هتعرف إنها بتاعتك؟", o:[["لأ، كل بوست شكل.",0],["أحيانًا.",1],["أيوه، الشكل والأسلوب ثابتين.",2]]},
+        en:{q:"If we removed the logo from your posts, would people still know they are yours?", o:[["No. Every post looks different.",0],["Sometimes.",1],["Yes. Same look, same voice.",2]]}},
+  {a:2, ar:{q:"بتنزل بوستاتك إزاي؟", o:[["على خطة ثابتة، ومواضيع بتساعد على البيع.",2],["لما يبقى فيه وقت أو مناسبة.",1],["عروض وخصومات بس.",0]]},
+        en:{q:"How do your posts go out?", o:[["On a fixed plan, with topics that help sales.",2],["When there is time or an occasion.",1],["Offers and discounts only.",0]]}},
+  {a:3, ar:{q:"عشان تجيب عميل جديد واحد، بتدفع كام؟", o:[["مش عارف.",0],["تقريبًا عارف.",1],["عارف الرقم بالظبط، وبتابعه كل شهر.",2]]},
+        en:{q:"To get one new client, how much do you pay?", o:[["I don\u2019t know.",0],["Roughly.",1],["I know the exact number, and track it monthly.",2]]}},
+  {a:3, ar:{q:"إعلاناتك الممولة بتتعامل معاها إزاي؟", o:[["بنجرّب ونقيس، واللي مش بيجيب نتيجة بنوقفه.",2],["بنعمل Boost للبوست اللي عاجبنا.",1],["مش بنعلن، أو جرّبنا وخسرنا.",0]]},
+        en:{q:"How do you handle your paid ads?", o:[["We test and measure, and stop what doesn\u2019t deliver.",2],["We boost the post we like.",1],["We don\u2019t run ads, or we tried and lost.",0]]}},
+  {a:4, ar:{q:"لما عميل جديد يبعت رسالة، بيترد عليه بعد قد إيه؟", o:[["أقل من ساعة، وبرد متفق عليه.",2],["في نفس اليوم.",1],["لما حد يفضى.",0]]},
+        en:{q:"When a new client sends a message, how long until they get a reply?", o:[["Under an hour, with an agreed reply.",2],["The same day.",1],["When someone is free.",0]]}},
+  {a:4, ar:{q:"من كل 10 بيسألوا عن السعر، كام واحد بيشتري في الآخر؟", o:[["مش عارف، واللي ما اشتراش بنسيبه.",0],["مش عارف بالظبط، بس بنتابع أحيانًا.",1],["عارف الرقم، وبنتابع اللي ما اشتراش.",2]]},
+        en:{q:"Out of every 10 people who ask for the price, how many end up buying?", o:[["No idea, and those who don\u2019t buy, we let go.",0],["Not sure, but we follow up sometimes.",1],["I know the number, and we follow up with those who didn\u2019t.",2]]}},
+  {a:5, ar:{q:"لما بتاخد قرار في التسويق، بتبنيه على إيه؟", o:[["تقرير أرقام ثابت كل شهر.",2],["شوية أرقام من هنا ومن هنا.",1],["الإحساس والخبرة.",0]]},
+        en:{q:"When you make a marketing decision, what is it based on?", o:[["A fixed numbers report every month.",2],["Some numbers here and there.",1],["Gut feeling and experience.",0]]}},
+  {a:5, ar:{q:"بعد ما العميل يشتري مرة، بيحصل إيه؟", o:[["مفيش متابعة بعد البيع.",0],["بعضهم بيرجع لوحده.",1],["بيرجع أو بيرشّحنا، وبنقيس ده.",2]]},
+        en:{q:"After a client buys once, what happens next?", o:[["No follow-up after the sale.",0],["Some come back on their own.",1],["They come back or refer us, and we measure it.",2]]}}
+];
+const TEASER = [
+  {ar:"عميلك مش شايف فرق بينك وبين غيرك، فبيقارن بالسعر. دي مش مشكلة سيلز، دي مشكلة تموضع، وبتتصلح قبل أي إعلان.",
+   en:"Your client sees no difference between you and the next option, so they compare on price. This is not a sales problem. It is a positioning problem, and it comes before any ad."},
+  {ar:"العرض مش محدد، فالعميل مش عارف بيشتري إيه بالظبط، وإنت بتعيد التسعير كل مرة. عرض يتشرح في دقيقة بيبيع أكتر من عشر خدمات.",
+   en:"The offer is not defined, so the client does not know exactly what they are buying, and you re-price every time. An offer that takes a minute to explain outsells ten services."},
+  {ar:"المحتوى من غير شكل ثابت ولا خطة، فكل بوست بيبدأ من الصفر ومفيش حاجة بتتراكم. البراند بيتبني بالتكرار، مش بالبوست الحلو.",
+   en:"The content has no fixed look and no plan, so every post starts from zero and nothing accumulates. A brand is built by repetition, not by one nice post."},
+  {ar:"الإعلان بيتصرف من غير قياس، فمش عارف أنهي إعلان بيجيب عميل وأنهي بيحرق الميزانية. المشكلة غالبًا في الرسالة، مش في الاستهداف.",
+   en:"Ad money goes out without measurement, so you cannot tell which ad brings clients and which burns budget. The problem is usually the message, not the targeting."},
+  {ar:"الرسايل بتوصل، بس بتضيع في الرد: متأخر، أو بيبدأ بالسعر، أو من غير متابعة. أغلب الخسارة هنا، مش في الإعلان.",
+   en:"Leads arrive, then get lost in the reply: late, price first, or no follow-up. Most of the loss happens here, not in the ad."},
+  {ar:"القرارات بتتاخد بالإحساس، والعميل القديم محدش بيتابعه. أرخص عميل عندك هو اللي اشترى قبل كده، وإنت مش عارف كام واحد رجع.",
+   en:"Decisions run on gut feel, and past clients are not followed. Your cheapest client is the one who already bought, and you do not know how many came back."}
+];
+const STRONG = {ar:"أساسك قوي. السؤال دلوقتي مش تصلح إيه، السؤال فين تضاعف. وده محتاج قراءة للأرقام، مش تخمين.",
+                en:"Your foundation is strong. The question now is not what to fix, but where to multiply. That needs a look at the numbers, not a guess."};
+const BANDS = [
+  {min:80,en:"Strong",color:"#efe7d8",ar:"أساسك قوي. الفرصة دلوقتي في التوسع، مش في الإصلاح.",ent:"Strong foundation. The opportunity is scale, not repair."},
+  {min:60,en:"Stable",color:"#efe7d8",ar:"التسويق شغال، بس فيه تسريب واضح في مكان محدد.",ent:"Marketing works, but there is a clear leak in one place."},
+  {min:40,en:"Fragile",color:"#c49a5c",ar:"البيزنس شغال بالمجهود، مش بالنظام. وأي ضغط بيكشف ده.",ent:"The business runs on effort, not on a system. Any pressure exposes it."},
+  {min:0,en:"Critical",color:"#b33a47",ar:"التسويق عندك بيصرف أكتر ما بيرجّع. التشخيص لازم ييجي قبل أي إعلان.",ent:"Your marketing spends more than it returns. Diagnosis has to come before any ad."}
+];
+const UI = {
+  lead:{ar:"12 سؤال في 3 دقايق. تعرف فين بيضيع مجهودك في التسويق، وإيه اللي يستاهل يتصلح الأول.",
+        en:"Twelve questions, three minutes. See where your marketing effort is leaking, and what deserves fixing first."},
+  status:{ar:["ضعيف","ضعيف","فيه تسريب","كويس","قوي"],en:["Weak","Weak","Leaking","Fine","Strong"]},
+  leakH:{weak:"Where it leaks",strong:"Where to grow"},
+  lockT:{weak:"Your next 3 moves",strong:"Your 3 growth moves"}
+};
+
+/* ---------- the board ---------- */
+const board=(()=>{
+  const cv=document.getElementById('board'),ctx=cv.getContext('2d');
+  const box=document.getElementById('boardBox');
+  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const PINS=[[.10,.26],[.26,.16],[.42,.22],[.60,.14],[.78,.20],[.92,.30],[.14,.52],[.30,.40],[.70,.42],[.88,.56],[.20,.74],[.84,.76]];
+  const SAG=[.9,-.7,.6,-1,.8,-.6,1,-.8,.7,-.9,.6,-.7];
+  const COL={2:'rgba(239,231,216,.5)',1:'rgba(155,147,137,.62)',0:'rgba(179,58,71,.95)'};
+  const WID={2:1,1:1,0:1.5};
+  let W=0,H=0,dpr=1,bg=null,pins=[],mode='idle',raf=0,t0=0,done=null,intro=performance.now();
+  const ease=t=>1-Math.pow(1-t,3);
+  function rnd(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function drawBg(){
+    bg=document.createElement('canvas');bg.width=W*dpr;bg.height=H*dpr;const c=bg.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+    c.fillStyle='#1d1a18';c.fillRect(0,0,W,H);
+    let g=c.createRadialGradient(W*.5,-H*.25,0,W*.5,-H*.25,H*1.35);g.addColorStop(0,'rgba(239,225,200,.16)');g.addColorStop(.55,'rgba(239,225,200,.03)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+    const r=rnd(7);
+    for(let k=0;k<34;k++){const x=r()*W,y=r()*H*.98,w=24+r()*34,h=18+r()*30,a=(r()-.5)*.3;c.save();c.translate(x,y);c.rotate(a);
+      c.fillStyle=`rgba(239,231,216,${.03+r()*.05})`;c.fillRect(-w/2,-h/2,w,h);c.strokeStyle='rgba(239,231,216,.06)';c.lineWidth=1;c.strokeRect(-w/2,-h/2,w,h);
+      c.fillStyle='rgba(155,147,137,.32)';c.beginPath();c.arc(0,-h/2+4,1.4,0,7);c.fill();c.restore();}
+    g=c.createRadialGradient(W*.5,H*.5,H*.25,W*.5,H*.5,H*1.15);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');c.fillStyle=g;c.fillRect(0,0,W,H);
+    c.fillStyle='rgba(255,255,255,.03)';const r2=rnd(11);const n=W*H/55;for(let k=0;k<n;k++)c.fillRect(r2()*W,r2()*H,1,1);
+  }
+  function resize(){const b=cv.getBoundingClientRect();if(!b.width)return;dpr=Math.min(2,devicePixelRatio||1);W=b.width;H=b.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);drawBg();draw();cv.classList.add('on');}
+  const pop=p=>p<.35?1.4*(p/.35):1.4-.4*((p-.35)/.65);
+  function curve(p,c,k){const pts=[];for(let i=0;i<=48;i++){const t=i/48,u=1-t;pts.push([u*u*p[0]+2*u*t*c[0]+t*t*k[0],u*u*p[1]+2*u*t*c[1]+t*t*k[1]])}return pts}
+  function thread(p,k,sag,prog,col,w){const mx=(p[0]+k[0])/2,my=(p[1]+k[1])/2,dx=k[0]-p[0],dy=k[1]-p[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+    const c=[mx+nx*sag*L*.22,my+ny*sag*L*.22+Math.abs(sag)*L*.09];const pts=curve(p,c,k);const n=Math.max(2,Math.round(pts.length*prog));
+    ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let j=1;j<n;j++)ctx.lineTo(pts[j][0],pts[j][1]);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.stroke();}
+  function pin(x,y,r,col){ctx.beginPath();ctx.arc(x+1,y+2.5,r,0,7);ctx.fillStyle='rgba(0,0,0,.5)';ctx.fill();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=col;ctx.fill();ctx.beginPath();ctx.arc(x-r*.3,y-r*.32,r*.33,0,7);ctx.fillStyle='rgba(255,255,255,.4)';ctx.fill();}
+  function draw(now){now=now||performance.now();if(!bg)return;ctx.clearRect(0,0,W,H);ctx.drawImage(bg,0,0,W,H);
+    const top=[W*.5,H*.07];let ten=0,kx=W*.5,ky=H*.8,topT=0,busy=false;
+    if(mode==='result'){const e=ease(Math.max(0,Math.min(1,(now-t0)/1000)));ten=e;ky=H*(.8-.3*e);topT=ease(Math.max(0,Math.min(1,(now-t0-650)/700)));if(now-t0<1500)busy=true;}
+    const age=now-intro,amp=.35*(1+2.6*Math.exp(-age/2600)),sway=(rm||mode!=='idle')?0:Math.sin(now/1500)*amp;
+    if(mode==='idle'){const ip=rm?1:Math.max(0,Math.min(1,(age-150)/800));thread(top,[kx,ky],.55+sway*.4,ease(ip),'rgba(179,58,71,.85)',1.5);pin(top[0],top[1],3.5,'#d9d0c0');busy=!rm;}
+    for(const q of pins){const p=[PINS[q.i][0]*W,PINS[q.i][1]*H];const prog=rm?1:Math.max(0,Math.min(1,(now-q.t0)/650));if(prog<1)busy=true;
+      thread(p,[kx,ky],SAG[q.i]*(1-ten),ease(prog),COL[q.pts],WID[q.pts]);pin(p[0],p[1],3.5*(q.t0?pop(prog):1),q.pts===0?'#b33a47':'#d9d0c0');}
+    if(mode==='result'){if(topT>0)thread(top,[kx,ky],0,topT,'rgba(239,231,216,.9)',1.5);pin(top[0],top[1],3.5,'#d9d0c0');
+      const g=ctx.createRadialGradient(kx,ky,0,kx,ky,90*ten+1);g.addColorStop(0,'rgba(168,50,63,.5)');g.addColorStop(1,'rgba(168,50,63,0)');ctx.fillStyle=g;ctx.fillRect(kx-100,ky-100,200,200);pin(kx,ky,5+3*ten,'#a8323f');}
+    else if(mode==='quiz'||ease(Math.max(0,Math.min(1,(age-150)/800)))>.95)pin(kx,ky,5,'#7a1e2b');
+    if(mode==='result'&&!busy&&done){const d=done;done=null;d();}
+    if(busy)raf=requestAnimationFrame(draw);else raf=0;}
+  function kick(){if(!raf)raf=requestAnimationFrame(draw);}
+  new ResizeObserver(resize).observe(box);resize();
+  return{
+    reset(){pins=[];mode='idle';done=null;kick();},
+    quiz(answers){mode='quiz';pins=answers.map((pts,i)=>pts==null?null:{i,pts,t0:0}).filter(Boolean);kick();},
+    add(i,pts){mode='quiz';pins=pins.filter(p=>p.i!==i);pins.push({i,pts,t0:performance.now()});kick();},
+    result(answers,cb){mode='result';pins=answers.map((pts,i)=>({i,pts,t0:0}));t0=performance.now();done=cb;if(rm){t0-=5000}kick();}
+  };
+})();
+
+/* ---------- sound ---------- */
+const sound=(()=>{
+  const btn=document.getElementById('snd');
+  let ctx=null,master=null,on=false,bedOn=false,timer=0,pref='on',media=null;
+  const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  try{pref=localStorage.getItem('zehn-sound')||'on'}catch(e){}
+  btn.classList.toggle('off',pref==='off');btn.setAttribute('aria-pressed',pref!=='off');
+  function ensure(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;ctx=new AC();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+    if(iOS){try{const dest=ctx.createMediaStreamDestination();master.connect(dest);media=document.createElement('audio');media.setAttribute('playsinline','');media.srcObject=dest.stream;media.style.display='none';document.body.appendChild(media);}catch(e){media=null;}}
+    return true;}
+  function bed(){if(bedOn)return;bedOn=true;const t=ctx.currentTime;
+    const g=ctx.createGain();g.gain.value=.55;g.connect(master);
+    const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=115;lp.Q.value=.6;lp.connect(g);
+    const o1=ctx.createOscillator();o1.type='sawtooth';o1.frequency.value=55;o1.connect(lp);
+    const o2=ctx.createOscillator();o2.type='sawtooth';o2.frequency.value=55.45;o2.connect(lp);
+    const o3=ctx.createOscillator();o3.type='sine';o3.frequency.value=110;const g3=ctx.createGain();g3.gain.value=.22;o3.connect(g3);g3.connect(lp);
+    const lfo=ctx.createOscillator();lfo.frequency.value=.05;const lg=ctx.createGain();lg.gain.value=40;lfo.connect(lg);lg.connect(lp.frequency);
+    const buf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const d=buf.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){b=.985*b+.015*(Math.random()*2-1);d[i]=b*3.2;}
+    const ns=ctx.createBufferSource();ns.buffer=buf;ns.loop=true;const nf=ctx.createBiquadFilter();nf.type='lowpass';nf.frequency.value=420;const ng=ctx.createGain();ng.gain.value=.07;ns.connect(nf);nf.connect(ng);ng.connect(master);
+    [o1,o2,o3,lfo,ns].forEach(n=>n.start(t));}
+  function kick(t,v){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(92,t);o.frequency.exponentialRampToValueAtTime(36,t+.26);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.42);o.connect(g);g.connect(master);o.start(t);o.stop(t+.45);}
+  function pulse(){if(!on||!ctx)return;const t=ctx.currentTime+.05;kick(t,.2);kick(t+.36,.09);timer=setTimeout(pulse,2400);}
+  function tick(){if(!on||!ctx)return;const t=ctx.currentTime;const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(70,t+.09);f.type='lowpass';f.frequency.value=320;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+.2);}
+  function boom(){if(!on||!ctx)return;const t=ctx.currentTime;const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(72,t);o.frequency.exponentialRampToValueAtTime(27,t+1.3);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+1.7);o.connect(g);g.connect(master);o.start(t);o.stop(t+1.8);
+    [880,1320,1760].forEach((f,i)=>{const s=ctx.createOscillator(),sg=ctx.createGain();s.type='sine';s.frequency.value=f;sg.gain.setValueAtTime(0,t+.35+i*.14);sg.gain.linearRampToValueAtTime(.025,t+.6+i*.14);sg.gain.exponentialRampToValueAtTime(.001,t+2.8);s.connect(sg);sg.connect(master);s.start(t+.35);s.stop(t+3);});}
+  function set(v){on=v;pref=v?'on':'off';try{localStorage.setItem('zehn-sound',pref)}catch(e){}btn.classList.toggle('off',!v);btn.setAttribute('aria-pressed',v);
+    if(v){if(!ensure())return;ctx.resume().catch(()=>{});if(media){media.play().catch(()=>{});}bed();master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(media?.075:.11,ctx.currentTime,1.2);clearTimeout(timer);pulse();}
+    else if(ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.25);clearTimeout(timer);timer=0;}}
+  btn.addEventListener('click',()=>set(!on));
+  return{start(){if(pref!=='off'&&!on)set(true)},tick,boom};
+})();
+
+/* ---------- app ---------- */
+const $=id=>document.getElementById(id);
+const S={lang:'ar',screen:'start',i:0,a:[]};
+const el={start:$('start'),quiz:$('quiz'),result:$('result'),score:$('score')};
+let hotRegistered=false;
+function save(){if(!hotRegistered){hotRegistered=true;try{window.claude?.hot?.snapshot?.(()=>({lang:S.lang,screen:S.screen,i:S.i,a:S.a.slice()}))}catch(e){}}}
+function L(){return S.lang}
+function show(name){for(const k in el){if(k==='score')continue;el[k].hidden=k!==name;if(k===name){el[k].classList.remove('screen');void el[k].offsetWidth;el[k].classList.add('screen');}}S.screen=name;}
+function setLang(l){S.lang=l;$('lAr').classList.toggle('on',l==='ar');$('lEn').classList.toggle('on',l==='en');
+  const dir=l==='ar'?'rtl':'ltr';for(const id of ['lead','areasList','qt','opts','vtext','ares','teasers']){const n=$(id);n.setAttribute('lang',l);n.setAttribute('dir',dir);}
+  $('lead').textContent=UI.lead[l];$('areasList').innerHTML=AREAS.map(a=>`<li>${a[l]}</li>`).join('');
+  if(S.screen==='q')renderQ(0);if(S.screen==='result')renderResult();}
+function pts(){return S.a}
+function renderQ(dx){const q=Q[S.i],c=q[L()];$('bar').style.width=(S.i/Q.length*100)+'%';$('qn').textContent=`Question ${S.i+1} of ${Q.length}`;$('qa').textContent=AREAS[q.a].en;
+  $('qt').textContent=c.q;const o=$('opts');o.innerHTML=c.o.map((x,k)=>`<button class="opt${S.a[S.i]===x[1]?' sel':''}" type="button" data-p="${x[1]}" data-k="${k}"><i></i><span>${x[0]}</span></button>`).join('');
+  $('back').style.visibility=S.i===0?'hidden':'visible';
+  if(dx){const b=$('qbody');b.style.setProperty('--dx',(L()==='ar'?-dx:dx)+'px');b.classList.remove('q-in');void b.offsetWidth;b.classList.add('q-in');}}
+let lock=false;
+function choose(btn){if(lock)return;lock=true;const p=+btn.dataset.p;[...$('opts').children].forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');S.a[S.i]=p;board.add(S.i,p);sound.tick();
+  setTimeout(()=>{lock=false;if(S.i<Q.length-1){S.i++;renderQ(16);}else finish();},rmMotion?80:460);}
+const rmMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function areaScores(){const s=[0,0,0,0,0,0];Q.forEach((q,i)=>s[q.a]+=S.a[i]||0);return s}
+function computed(){const s=areaScores(),total=Math.round(s.reduce((a,b)=>a+b,0)/24*100),band=BANDS.find(b=>total>=b.min);
+  const order=s.map((v,i)=>i).sort((a,b)=>s[a]-s[b]||a-b);const weak=order.filter(i=>s[i]<=2).slice(0,3);return{s,total,band,order,weak};}
+function finish(){S.screen='result';show('result');el.result.classList.remove('seq');el.result.classList.add('wait');renderResult(true);}
+function renderResult(fresh){const r=computed(),l=L();
+  $('band').textContent=r.band.en;$('band').style.color=r.band.color;$('vtext').textContent=l==='ar'?r.band.ar:r.band.ent;
+  $('ares').innerHTML=AREAS.map((a,i)=>{const v=r.s[i],cls=v<=1?'w':v===2?'l':'';return`<li><span class="lab"><span class="nm">${a[l]}</span><span class="st">${UI.status[l][v]}</span></span><span class="segs ${cls}">${[0,1,2,3].map(k=>`<i class="${k<v?'f':''}"></i>`).join('')}</span></li>`}).join('');
+  const strong=r.weak.length===0;$('leakH').textContent=UI.leakH[strong?'strong':'weak'];$('lockT').textContent=UI.lockT[strong?'strong':'weak'];
+  $('teasers').innerHTML=strong?`<div class="tz"><p>${STRONG[l]}</p></div>`:r.weak.map(i=>`<div class="tz"><b>${AREAS[i][l]}</b><p>${TEASER[i][l]}</p></div>`).join('');
+  const names=r.order.slice(0,3).map(i=>AREAS[i][l]).join(l==='ar'?'، ':', ');
+  const msg=l==='ar'?`أهلًا، عملت الـ Marketing Health Check بتاع Zehn.\nالنتيجة: ${r.total}/100 (${r.band.en})\nأضعف 3 مناطق: ${names}\nعايز أعرف التشخيص الكامل.`:`Hi, I took the Zehn Marketing Health Check.\nScore: ${r.total}/100 (${r.band.en})\nWeakest areas: ${names}\nI would like the full diagnosis.`;
+  $('wa').href=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  const reveal=()=>{el.score.hidden=false;sound.boom();const rp=$('ripple');rp.classList.remove('go');void rp.offsetWidth;rp.classList.add('go');el.result.classList.remove('wait');el.result.classList.add('seq');
+    requestAnimationFrame(()=>{el.score.classList.add('show');$('ring').style.stroke=r.band.color;$('ring').style.strokeDashoffset=(439.8*(1-r.total/100)).toFixed(1);count(r.total);});};
+  if(fresh){el.score.classList.remove('show');el.score.hidden=true;$('ring').style.strokeDashoffset='439.8';$('snum').textContent='0';board.result(S.a,reveal);}
+  else{el.score.hidden=false;el.score.classList.add('show');$('ring').style.stroke=r.band.color;$('ring').style.strokeDashoffset=(439.8*(1-r.total/100)).toFixed(1);$('snum').textContent=r.total;}}
+function count(n){const t0=performance.now(),d=rmMotion?0:1300;const f=now=>{const p=d?Math.min(1,(now-t0)/d):1,e=1-Math.pow(1-p,3);$('snum').textContent=Math.round(n*e);if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
+function restart(){S.i=0;S.a=[];el.score.classList.remove('show');el.score.hidden=true;el.result.classList.remove('seq','wait');board.reset();show('start');}
+
+$('go').addEventListener('click',()=>{sound.start();S.i=0;S.a=[];board.quiz([]);show('quiz');renderQ(0);});
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)choose(b);});
+$('back').addEventListener('click',()=>{if(S.i>0){S.i--;renderQ(-16);}});
+$('again').addEventListener('click',restart);
+$('lAr').addEventListener('click',()=>setLang('ar'));$('lEn').addEventListener('click',()=>setLang('en'));
+document.addEventListener('keydown',e=>{if(S.screen!=='q'||el.quiz.hidden)return;const k=['1','2','3'].indexOf(e.key);if(k>-1){const b=$('opts').children[k];if(b)choose(b);}});
+
+function start(d){save();if(d&&d.lang)S.lang=d.lang;if(d&&Array.isArray(d.a))S.a=d.a.slice();if(d&&typeof d.i==='number')S.i=d.i;
+  setLang(S.lang);
+  if(d&&d.screen==='q'&&S.a.length<=Q.length){S.screen='q';board.quiz(S.a);show('quiz');renderQ(0);}
+  else if(d&&d.screen==='result'&&S.a.length===Q.length){S.screen='result';show('result');el.result.classList.remove('seq','wait');board.result(S.a,()=>{});renderResult(false);}
+  else{S.screen='start';show('start');}}
+show=((orig)=>function(name){orig(name);S.screen=name==='quiz'?'q':name;})(show);
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
