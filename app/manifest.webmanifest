@@ -1,7 +1,7 @@
 {
  "name": "Zehn",
  "short_name": "Zehn",
- "description": "العقل اللي ورا تسويقك. أبلكيشن عملاء ذهن: شوف بوستاتك، ووافق، وتابع أرقامك.",
+ "description": "العقل اللي ورا تسويقك. مكان شغلك كله مع ذهن.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
