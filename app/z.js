@@ -143,9 +143,10 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id=='code'){F.code=t
 document.addEventListener('change',e=>{const k=e.target.dataset?.up,fs=[...(e.target.files||[])];if(!k||!fs.length)return;const c=U.cid||cl().id;if(k=='post'){toast(L('بيرفع الصور','Uploading'));job(async()=>{for(const f of fs.slice(0,10-F.imgs.length))F.imgs.push(await up(await shrink(f,1080),c));T=null})}else job(async()=>{const p=await up(await shrink(fs[0],1280),c);await(role=='owner'?put('msg',c,{pic:p}):act('msg',uid(),{pic:p}))})});
 document.addEventListener('scroll',e=>{const t=e.target;if(t.id=='sl'){const i=Math.round(Math.abs(t.scrollLeft)/t.clientWidth);document.querySelectorAll('.dots i').forEach((d,j)=>d.className=j==i?'on':'')}if(t.id=='gate'&&G=='who'){const h=innerHeight,y=t.scrollTop/(h*1.5);MIND.go(Math.max(0,Math.min(4,y)));$('.hint')?.classList.toggle('off',t.scrollTop>40)}},true);
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&U.o){A.shut();draw()}});
+addEventListener('hashchange',()=>{if(/^#(k|setup)=/.test(location.hash))location.reload()});
 let SK='';const hs=new URLSearchParams(location.hash.slice(1));SK=hs.get('setup')||'';const k0=hs.get('k')||'';
 (async()=>{draw();const w=new Promise(r=>setTimeout(r,MIND.calm?200:1750));let ok=0;if(ST.t&&!SK)try{await sync();ok=1}catch(e){if(e.message=='net')ok=2}await w;await document.fonts?.load('600 40px O').catch(()=>{});
-if(ok==1){if(k0)history.replaceState(null,'',location.pathname);if(role=='client'&&!cl().data.met){G='who';MIND.show(0,1)}else{G='';MIND.hide();U.v=role=='owner'?'day':'home'}draw();loop();return}
+if(ok==1){if(k0)history.replaceState(null,'',location.pathname);const see=role=='owner'&&k0&&[...C.values()].find(c=>c.code==k0.toUpperCase().slice(0,10));if(see){U.cid=see.id;A.pv();draw();loop();return}if(role=='client'&&!cl().data.met){G='who';MIND.show(0,1)}else{G='';MIND.hide();U.v=role=='owner'?'day':'home'}draw();loop();return}
 if(ok==2){const again=async()=>{try{await sync();G='';U.v=role=='owner'?'day':'home';draw();loop()}catch(e){if(e.message=='net')setTimeout(again,4000)}};again();return}
 G=SK?'setup':'login';MIND.show(3);if(k0&&!SK){F.code=k0.toUpperCase().slice(0,10);draw();SUB.code().then(draw)}draw()})();
 }
