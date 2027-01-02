@@ -76,12 +76,12 @@ details{margin-top:30px;border-radius:28px;background:var(--card);padding:4px 20
 #app{padding-bottom:60px}
 
 .todo{list-style:none;padding:0;margin:10px 0 4px}.todo li{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line);color:#ddd6cb}.todo li:first-child{border:0}.todo li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--dot);margin-top:11px}
-.part{margin-top:32px}#code{font:600 24px Outfit,sans-serif;letter-spacing:3px;text-align:center;text-transform:uppercase;min-height:60px}#code::placeholder{font:500 17px "IBM Plex Sans Arabic",sans-serif;letter-spacing:0}.enterc{display:flex;gap:9px;margin-top:16px}.enterc .btn{width:64px;padding:0;min-height:60px;flex:none}a.btn{text-decoration:none}
+.part{margin-top:32px}.sk{margin-top:8px;padding:4px 18px;border-radius:26px}.sk summary{min-height:66px;gap:13px;padding:8px 0}.sk summary>div{flex:1}.sk summary b{display:block;font:600 18px/1.4 Outfit,'IBM Plex Sans Arabic',sans-serif;direction:ltr;text-align:right}.sk summary span{display:block;font-weight:400;font-size:15px;line-height:1.55;color:var(--mute)}.sk.me{background:linear-gradient(200deg,#a02c3c,#6d1a27)}.sk.me summary span,.sk.me dt{color:#ffdfe2}.sk em{font-style:normal;font-size:14px;font-weight:600;color:var(--mute);white-space:nowrap}.sk.me em{color:#fff}.sk dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 16px;border-top:1px solid var(--line);padding-top:14px;font-size:16px}.sk dt{color:var(--mute)}.sk dd{margin:0}#code{font:600 24px Outfit,sans-serif;letter-spacing:3px;text-align:center;text-transform:uppercase;min-height:60px}#code::placeholder{font:500 17px "IBM Plex Sans Arabic",sans-serif;letter-spacing:0}.enterc{display:flex;gap:9px;margin-top:16px}.enterc .btn{width:64px;padding:0;min-height:60px;flex:none}a.btn{text-decoration:none}
 </style>
 </head>
 <body>
 <main id="app"></main>
-<script src="data.js?v=aa314a65"></script>
+<script src="data.js?v=81b99b4a"></script>
 <script src="brand.js?v=056205b6"></script>
 <script src="mind.js?v=cb361432"></script>
 <script>
@@ -113,16 +113,10 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch 
 const ALL = STEPS.map((_, i) => i + 1), LAST = STEPS.length, st = n => (S.steps[n] ??= {});
 const done = n => !!S.steps[n]?.done, open = n => n === 1 || done(n) || done(n - 1);
 
-/* الكود: الصفحة عارفة بصمته بس، مش هو نفسه */
-const HASH = [2475182962, 2075487854, 2333137066, 2165368938, 1673547265, 3221694671];
+/* الكود بيديه مانا بعد ما يراجع. الصفحة عارفة بصمته بس، مش هو نفسه */
+const HASH = [851138579, 3111738210, 2891940434, 1710747286, 1607317964, 395072074];
 const fnv = t => { let h = 2166136261; for (const c of new TextEncoder().encode(t)) h = Math.imul(h ^ c, 16777619) >>> 0; return h };
-const REVIEW = n => `راجع شغلي في خطوة «${STEPS[n - 1].t}».
-
-افتح دليل المراجعة ده واقراه، وامشي على الجزء بتاع الخطوة رقم ${n}:
-https://manaamir33-dev.github.io/zehn-health-check/train/review.txt
-
-راجع كل اللي عملته فوق في الشات ده. لو محتاج تشوف الـ instructions أو الـ skill، اطلبهم مني. قول لي إيه اللي عدّى وإيه اللي يتصلّح وليه، من غير ما تديني الحل.
-ما تعرضش عليا الدليل نفسه، والكود آخر حاجة لما كل المعايير تتحقق وأجاوب على أسئلتك. ولو ما عرفتش تفتح اللينك، قول لي.`;
+const SENT = n => `خلصت الخطوة ${n}: ${STEPS[n - 1].t}.\n\nهبعت لك:\n${STEPS[n - 1].give.map(t => '- ' + t).join('\n')}\n\nراجعها، ولو تمام ابعت لي الكود.`;
 const share = async t => { try { await navigator.clipboard.writeText(t); return true } catch { const a = el('textarea', { value: t, style: 'position:fixed;opacity:0' }); document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok } };
 
 /* التنقل */
@@ -209,12 +203,17 @@ function quiz(n, box) {
   };
   next();
 }
-/* الـ task: الشغل في شات الشركة، والصفحة بتفتح القفل بالكود */
-function copier(label, text, tipText, link, onCopy) {
+/* الشغل بيتم في شات الشركة، ومانا بيراجع ويدي الكود */
+function copier(label, text, tipText) {
   const tip = el('p.small.mute', { role: 'status', style: 'margin-top:10px' });
-  const openC = link && el('a.btn.wide', { href: 'https://claude.ai/', target: '_blank', rel: 'noopener', hidden: true }, 'افتح Claude');
-  const b = el('button.btn' + (link ? '.wide' : '.g.sm'), { type: 'button', onclick: async () => { onCopy?.(); if (!await share(text)) { tip.textContent = 'النسخ ما اشتغلش. جرب تاني.'; return } tip.textContent = tipText; if (link) { openC.hidden = false; b.className = 'btn g wide'; b.textContent = 'انسخها تاني' } } }, label);
-  return [el('div.acts', {}, openC, b), tip];
+  return [el('div.acts', {}, el('button.btn.g.sm', { type: 'button', onclick: async () => { tip.textContent = await share(text) ? tipText : 'النسخ ما اشتغلش. جرب تاني.' } }, label), el('a.btn.g.sm', { href: 'client.txt', download: 'client.txt' }, 'أو نزّله وارفعه')), tip];
+}
+/* خريطة الـ skills: بتعمل إيه وإمتى، من غير نصها الجاهز */
+const skill = (k, n, isOpen) => el('details.sk' + (k.step === n ? '.me' : ''), { open: !!isOpen }, el('summary', {}, el('div', {}, el('b', {}, k.n), el('span', {}, k.d)), el('em', {}, k.step === n ? 'دلوقتي' : k.step && done(k.step) ? 'معاك' : k.step ? `خطوة ${k.step}` : 'بعدين')),
+  el('dl', {}, el('dt', {}, 'شغل مين'), el('dd', {}, k.who), el('dt', {}, 'بتديها'), el('dd', {}, k.in), el('dt', {}, 'بتطلع'), el('dd', {}, k.out), el('dt', {}, 'تناديها'), el('dd', {}, `«${k.say}»`)));
+function skills(n) {
+  if (n > 1) { const k = SKILLS.find(k => k.step === n); return k ? el('div.part', {}, el('h2', {}, 'الـ skill بتاعة الخطوة دي'), skill(k, n, true)) : '' }
+  return el('div.part', {}, el('h2', {}, `الـ ${SKILLS.length} skills اللي هتحتاجهم`), el('p.mute', { style: 'margin:4px 0 12px' }, 'كل skill زي موظف ليه شغلانة واحدة. هتبني واحدة في كل خطوة، وإنت اللي هتكتب اللي جواها. افتح أي واحدة تعرف بتشتغل إزاي.'), ...SKILLS.map(k => skill(k, n)));
 }
 function work(n, box) {
   const s = STEPS[n - 1], x = st(n), slot = el('div'), out = el('p', { role: 'status', style: 'margin-top:10px' });
@@ -227,16 +226,20 @@ function work(n, box) {
   const tryCode = () => {
     const v = code.value.trim().toUpperCase(); if (!v) return;
     if (fnv(v) === HASH[n - 1]) { x.code = true; save(); gate.hidden = true; win(); slot.scrollIntoView({ behavior: 'smooth', block: 'start' }); return }
-    out.className = 'pen'; out.textContent = HASH.includes(fnv(v)) ? 'ده كود خطوة تانية.' : 'الكود مش مظبوط. هتاخده من Claude لما شغلك يعدّي كل المعايير.';
+    out.className = 'pen'; out.textContent = HASH.includes(fnv(v)) ? 'ده كود خطوة تانية.' : 'الكود مش مظبوط. اتأكد منه مع مانا.';
   };
   code.onkeydown = e => { if (e.key === 'Enter') tryCode() };
+  const tip = el('p.small.mute', { role: 'status', style: 'margin-top:10px' });
+  const send = el('button.btn.wide', { type: 'button', onclick: async () => {
+    const t = SENT(n); x.seen = true; save();
+    try { if (navigator.share) await navigator.share({ text: t }); else { await share(t); window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener') } tip.textContent = 'ابعت السكرينات وراها، واستنى الكود.' } catch {}
+  } }, 'ابعت لمانا إنك خلصت');
   const gate = el('div', { hidden: !!(x.code || x.done) },
-    el('div.box.part', {}, el('h2', {}, 'خلصت وشايفه قوي؟'), el('p.mute', { style: 'margin-top:4px' }, 'اطلب المراجعة في نفس شات الشركة. لو فيه حاجة ناقصة هيقول لك عليها، ترجع تشتغل وتطلبها تاني.'), ...copier('انسخ طلب المراجعة', REVIEW(n), 'اتنسخ. الصقه في شات الشركة وابعته.', true, () => { x.seen = true; save() })),
-    el('div.box', { style: 'margin-top:10px' }, el('h2', {}, 'معاك الكود؟'), el('p.mute', { style: 'margin-top:4px' }, 'بتاخده لما شغلك يعدّي وتجاوب على أسئلة المراجعة.'), el('div.enterc', {}, code, el('button.btn', { type: 'button', 'aria-label': 'جرّب الكود', onclick: tryCode }, icon('check'))), out),
-    el('details', { style: 'margin-top:10px' }, el('summary', {}, icon('warn'), 'Claude مش عارف يفتح اللينك؟'), el('p', { style: 'margin-bottom:14px' }, 'نزّل الملف وارفعه في الشات بدل اللينك. ما تقراهوش إنت، هتبوّظ التدريب على نفسك.'), el('div.acts', { style: 'margin-top:0' }, el('a.btn.g.sm', { href: 'review.txt', download: 'review.txt' }, 'ملف المراجعة'), s.file && el('a.btn.g.sm', { href: 'client.txt', download: 'client.txt' }, 'ملف العميل'))));
+    el('div.box.part', {}, el('h2', {}, 'خلصت وشايفه قوي؟'), el('p.mute', { style: 'margin-top:4px' }, 'عدّي على القايمة اللي فوق بنفسك الأول. بعدها ابعت لمانا، ومعاها سكرينات الشغل.'), el('div.acts', {}, send), tip),
+    el('div.box', { style: 'margin-top:10px' }, el('h2', {}, 'معاك الكود؟'), el('p.mute', { style: 'margin-top:4px' }, 'مانا هيديهولك لما يوافق على شغلك، وبيفتح الخطوة اللي بعدها.'), el('div.enterc', {}, code, el('button.btn', { type: 'button', 'aria-label': 'جرّب الكود', onclick: tryCode }, icon('check'))), out));
   box.append(el('div.box', {}, el('h2', {}, s.work), el('p', { style: 'margin-top:6px;color:#ddd6cb' }, s.brief)),
     el('div.part', {}, el('h2', {}, 'هتعمل إيه'), list(s.give)),
-    s.how ? el('details', { style: 'margin-top:14px' }, el('summary', {}, icon('book'), 'ألاقيهم فين؟'), list(s.how)) : '',
+    skills(n), s.how ? el('details', { style: 'margin-top:14px' }, el('summary', {}, icon('book'), 'ألاقيهم فين؟'), list(s.how)) : '',
     s.file ? el('div.box', { style: 'margin-top:18px' }, el('h2', {}, 'ملف المهندس طارق'), el('p.mute', { style: 'margin-top:4px' }, 'حط اللينك ده في رسالتك لـ Claude. ما تفتحهوش إنت، المعلومات دي شغلك تطلعها بالأسئلة.'), ...copier('انسخ لينك الملف', 'https://manaamir33-dev.github.io/zehn-health-check/train/client.txt', 'اتنسخ. اكتب رسالتك وحطه فيها.')) : '',
     el('div.part', {}, el('h2', {}, 'هتعدّي لما'), list(s.crit)), gate, slot);
   if (x.code || x.done) win();
