@@ -148,7 +148,7 @@ function home() {
       el('p.u', {}, d ? str(st(n).res) : o ? s.sub : `بتتفتح لما تعدّي «${STEPS[i - 1].t}»`));
   });
   app.replaceChildren(el('section.hero', {}, el('div.wrap', {}, el('div.top', {}, svg(ZW), el('span.chip', {}, `${lvl} من ${LAST}`))), cv,
-    el('div.wrap.say', {}, el('h1.enter', {}, h), el('p', {}, p), now ? el('button.btn.wide', { type: 'button', onclick: () => go('step-' + now) }, `${S.steps[now]?.read ? 'كمّل' : 'ابدأ'}: ${STEPS[now - 1].t}`) : '')),
+    el('div.wrap.say', {}, el('h1.enter', {}, h), el('p', {}, p), now ? el('button.btn.wide', { type: 'button', onclick: () => go('step-' + now) }, `${S.steps[now]?.seen ? 'كمّل' : 'ابدأ'}: ${STEPS[now - 1].t}`) : '')),
     el('section.sheet.wrap', {}, el('h2', {}, 'الخطوات'), ...rows, now ? '' : finish(),
       el('div.next', {}, el('p', {}, 'لما مانا يوافق على ورقتك، بيتفتح اللي بعدها:'), el('ul', {}, LATER.map(x => el('li', {}, x)))), backup(),
       el('p.small.mute', { style: 'margin-top:26px' }, 'صاحب الشركة وكل أرقامها خيالية، للتدريب.')));
@@ -169,13 +169,12 @@ function backup() {
 /* الخطوة */
 function step(n) {
   clearMind();
-  const s = STEPS[n - 1], x = st(n), can = { les: true, quiz: x.read, work: x.quiz || x.done };
-  tab = tab && can[tab] ? tab : can.work ? 'work' : x.read ? 'quiz' : 'les';
+  const s = STEPS[n - 1], x = st(n); tab ||= 'work'; // على الشغل على طول، والاختبار والدرس مراجع. القفل بين الخطوات بالكود بس
   const back = icon('go'); back.style.transform = 'scaleX(-1)';
-  const t = (k, name) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(tab === k), disabled: !can[k], onclick: () => { tab = k; step(n) } }, can[k] ? null : icon('lock'), name);
+  const t = (k, name) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(tab === k), onclick: () => { tab = k; step(n) } }, name);
   const body = el('div.enter');
   app.replaceChildren(el('div.wrap', {}, el('div.sh', {}, el('div.top', {}, el('button.back', { type: 'button', 'aria-label': 'ارجع للخطوات', onclick: () => go('home') }, back), el('span.mute', {}, `الخطوة ${n} من ${LAST}`)), el('h1', {}, s.t), el('p', {}, s.sub)),
-    el('div.seg', { role: 'tablist' }, t('les', 'الدرس'), t('quiz', 'الاختبار'), t('work', 'الـ task')), body));
+    el('div.seg', { role: 'tablist' }, t('work', 'الشغل'), t('quiz', 'الاختبار'), t('les', 'الدرس')), body));
   ({ les: lesson, quiz, work })[tab](n, body);
 }
 const show = (n, k) => { tab = k; step(n); scrollTo(0, 0) };
@@ -187,29 +186,29 @@ function lesson(n, box, at = 0) {
       (l.bad || l.good) && el('div.cmp', {}, l.bad && el('div.bad', {}, l.bad), l.good && el('div.good', {}, l.good)), l.why && el('p.mute', {}, l.why),
       l.src && el('p.small.mute', { style: 'font-size:14.5px;margin-top:14px' }, 'المصدر: ', el('a', { href: l.src[1], target: '_blank', rel: 'noopener' }, l.src[0]))),
     el('div.bar', {}, at > 0 && el('button.btn.g', { type: 'button', onclick: () => move(at - 1) }, 'السابق'),
-      el('button.btn', { type: 'button', onclick: () => { if (!last) return move(at + 1); st(n).read = true; save(); show(n, 'quiz') } }, last ? 'فهمت، اختبرني' : 'التالي')));
+      el('button.btn', { type: 'button', onclick: () => { if (!last) return move(at + 1); show(n, 'work') } }, last ? 'ارجع للشغل' : 'التالي')));
 }
 /* الاختبار: السؤال الغلط بيرجع تاني لحد ما يتجاوب صح */
 function quiz(n, box) {
   const s = STEPS[n - 1], x = st(n), queue = x.quiz ? [] : s.quiz.map((_, i) => i);
-  const end = () => box.replaceChildren(el('p.q', {}, 'عدّيت الاختبار.'), el('p.mute', { style: 'margin-top:8px' }, 'دلوقتي خد الـ task وروح اشتغل عليها مع Claude.'), el('div.acts', {}, el('button.btn.wide', { type: 'button', onclick: () => show(n, 'work') }, 'افتح الـ task')));
+  const end = () => box.replaceChildren(el('p.q', {}, 'عدّيت الاختبار.'), el('p.mute', { style: 'margin-top:8px' }, 'دلوقتي طبّق الكلام ده مع Claude.'), el('div.acts', {}, el('button.btn.wide', { type: 'button', onclick: () => show(n, 'work') }, 'ارجع للشغل')));
   const next = () => {
     if (!queue.length) { x.quiz = true; save(); return end() }
-    const q = s.quiz[queue[0]], why = el('p', { hidden: true }, q.w), cont = el('button.btn', { type: 'button', hidden: true, onclick: next }, 'كمّل');
+    const q = s.quiz[queue[0]], why = el('p', { hidden: true }, q.w), cont = el('button.btn', { type: 'button', hidden: true, onclick: next }, 'كمّل'), les = el('button.ln', { type: 'button', hidden: true, onclick: () => show(n, 'les') }, 'افتح الدرس');
     const opts = q.o.map((o, k) => [o, k]).sort(() => Math.random() - .5).map(([o, k]) => el('button', { type: 'button', 'data-k': k, onclick: ev => {
       const ok = k === 0; for (const b of opts) { b.disabled = true; if (ok && b.dataset.k === '0') b.className = 'right' }
       if (ok) queue.shift(); else { ev.currentTarget.className = 'wrong'; queue.push(queue.shift()) }
-      why.textContent = ok ? q.w : 'مش دي. ' + q.w + ' السؤال هيرجع لك تاني.'; why.hidden = cont.hidden = false; cont.focus();
+      why.textContent = ok ? q.w : 'مش دي. ' + q.w + ' السؤال هيرجع لك تاني.'; why.hidden = cont.hidden = false; les.hidden = ok; cont.focus();
     } }, o));
-    box.replaceChildren(el('p.mute.small', {}, queue.length === 1 ? 'آخر سؤال' : `فاضل ${queue.length} أسئلة`), el('p.q', {}, q.q), el('div.opts', {}, opts), why, el('div.acts', {}, cont));
+    box.replaceChildren(el('p.mute.small', {}, queue.length === 1 ? 'آخر سؤال' : `فاضل ${queue.length} أسئلة`), el('p.q', {}, q.q), el('div.opts', {}, opts), why, el('div.acts', {}, cont, les));
   };
   next();
 }
 /* الـ task: الشغل في شات الشركة، والصفحة بتفتح القفل بالكود */
-function copier(label, text, tipText, link) {
+function copier(label, text, tipText, link, onCopy) {
   const tip = el('p.small.mute', { role: 'status', style: 'margin-top:10px' });
   const openC = link && el('a.btn.wide', { href: 'https://claude.ai/', target: '_blank', rel: 'noopener', hidden: true }, 'افتح Claude');
-  const b = el('button.btn' + (link ? '.wide' : '.g.sm'), { type: 'button', onclick: async () => { if (!await share(text)) { tip.textContent = 'النسخ ما اشتغلش. جرب تاني.'; return } tip.textContent = tipText; if (link) { openC.hidden = false; b.className = 'btn g wide'; b.textContent = 'انسخها تاني' } } }, label);
+  const b = el('button.btn' + (link ? '.wide' : '.g.sm'), { type: 'button', onclick: async () => { onCopy?.(); if (!await share(text)) { tip.textContent = 'النسخ ما اشتغلش. جرب تاني.'; return } tip.textContent = tipText; if (link) { openC.hidden = false; b.className = 'btn g wide'; b.textContent = 'انسخها تاني' } } }, label);
   return [el('div.acts', {}, openC, b), tip];
 }
 function work(n, box) {
@@ -227,7 +226,7 @@ function work(n, box) {
   };
   code.onkeydown = e => { if (e.key === 'Enter') tryCode() };
   const gate = el('div', { hidden: !!(x.code || x.done) },
-    el('div.box.part', {}, el('h2', {}, 'خلصت وشايفه قوي؟'), el('p.mute', { style: 'margin-top:4px' }, 'اطلب المراجعة في نفس شات الشركة. لو فيه حاجة ناقصة هيقول لك عليها، ترجع تشتغل وتطلبها تاني.'), ...copier('انسخ طلب المراجعة', REVIEW(n), 'اتنسخ. الصقه في شات الشركة وابعته.', true)),
+    el('div.box.part', {}, el('h2', {}, 'خلصت وشايفه قوي؟'), el('p.mute', { style: 'margin-top:4px' }, 'اطلب المراجعة في نفس شات الشركة. لو فيه حاجة ناقصة هيقول لك عليها، ترجع تشتغل وتطلبها تاني.'), ...copier('انسخ طلب المراجعة', REVIEW(n), 'اتنسخ. الصقه في شات الشركة وابعته.', true, () => { x.seen = true; save() })),
     el('div.box', { style: 'margin-top:10px' }, el('h2', {}, 'معاك الكود؟'), el('p.mute', { style: 'margin-top:4px' }, 'بتاخده لما شغلك يعدّي وتجاوب على أسئلة المراجعة.'), el('div.enterc', {}, code, el('button.btn', { type: 'button', 'aria-label': 'جرّب الكود', onclick: tryCode }, icon('check'))), out),
     el('details', { style: 'margin-top:10px' }, el('summary', {}, icon('warn'), 'Claude مش عارف يفتح اللينك؟'), el('p', { style: 'margin-bottom:14px' }, 'نزّل الملف وارفعه في الشات بدل اللينك. ما تقراهوش إنت، هتبوّظ التدريب على نفسك.'), el('div.acts', { style: 'margin-top:0' }, el('a.btn.g.sm', { href: 'review.txt', download: 'review.txt' }, 'ملف المراجعة'), s.file && el('a.btn.g.sm', { href: 'client.txt', download: 'client.txt' }, 'ملف العميل'))));
   box.append(el('div.box', {}, el('h2', {}, s.work), el('p', { style: 'margin-top:6px;color:#ddd6cb' }, s.brief)),
