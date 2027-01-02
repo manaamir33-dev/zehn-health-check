@@ -77,178 +77,174 @@ details{margin-top:30px;border-radius:28px;background:var(--card);padding:4px 20
 
 .todo{list-style:none;padding:0;margin:10px 0 4px}.todo li{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line);color:#ddd6cb}.todo li:first-child{border:0}.todo li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--dot);margin-top:11px}
 .part{margin-top:32px}.sk{margin-top:8px;padding:4px 18px;border-radius:26px}.sk summary{min-height:66px;gap:13px;padding:8px 0}.sk summary>div{flex:1}.sk summary b{display:block;font:600 18px/1.4 Outfit,'IBM Plex Sans Arabic',sans-serif;direction:ltr;text-align:right}.sk summary span{display:block;font-weight:400;font-size:15px;line-height:1.55;color:var(--mute)}.sk.me{background:linear-gradient(200deg,#a02c3c,#6d1a27)}.sk.me summary span,.sk.me dt{color:#ffdfe2}.sk em{font-style:normal;font-size:14px;font-weight:600;color:var(--mute);white-space:nowrap}.sk.me em{color:#fff}.sk dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 16px;border-top:1px solid var(--line);padding-top:14px;font-size:16px}.sk dt{color:var(--mute)}.sk dd{margin:0}#code{font:600 24px Outfit,sans-serif;letter-spacing:3px;text-align:center;text-transform:uppercase;min-height:60px}#code::placeholder{font:500 17px "IBM Plex Sans Arabic",sans-serif;letter-spacing:0}.enterc{display:flex;gap:9px;margin-top:16px}.enterc .btn{width:64px;padding:0;min-height:60px;flex:none}a.btn{text-decoration:none}
+
+/* الكروت */
+.bar{flex-wrap:wrap}.nag{flex:1 1 100%;text-align:center;font-weight:500}.nag:empty{display:none}.pos{display:flex;align-items:center;gap:10px}.chip2{background:var(--card2);border-radius:13px;padding:3px 11px;font-size:14.5px;color:var(--ink);white-space:nowrap}
+.at{display:inline-flex;align-items:center;gap:10px;border-radius:20px;padding:10px 17px 10px 20px;font-weight:600;font-size:16px;background:var(--card2)}.at svg.ic{width:22px;height:22px}.at.claude{background:linear-gradient(200deg,#a02c3c,#6d1a27)}.at.wa{background:var(--ink);color:#18171a}.at.out{background:none;border:1px solid #ffffff3d}
+.sh .top{min-height:50px}h1.ct{font-size:clamp(30px,8.2vw,40px);margin-top:16px;line-height:1.28}.cp{font-size:18.5px;color:#ddd6cb;margin-top:10px}.bars{margin:18px 0 22px}
+h2.part{margin-top:34px;margin-bottom:4px}
+.steps{list-style:none;margin:0;padding:0}.do{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}.do:last-child{border:0}
+.tk{width:44px;height:44px;border-radius:16px;border:1.5px solid #ffffff4d;display:grid;place-items:center;font:600 18px Outfit,sans-serif;transition:background .15s}.tk svg{display:none}.tk[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#18171a}.tk[aria-pressed=true] svg{display:block}.tk[aria-pressed=true] span{display:none}
+.dt,.do label{font-size:18px;font-weight:500;line-height:1.6;margin:8px 0 0}.do.did .dt,.do.did label{color:var(--mute)}.do textarea{margin-top:12px}.do a.btn,.do .two{margin-top:12px}.do>div>.msgbox{margin-top:12px}
+.msgbox{background:#f3eee5;color:#18171a;border-radius:22px;border-start-start-radius:6px;padding:16px 18px;font-size:16px;line-height:1.75;max-height:330px;overflow:auto}.msgbox mark{background:#c2414f33;color:#8a2432;border-radius:5px;padding:0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.two button{min-height:52px;border-radius:20px;background:var(--card2);font-weight:600;text-align:center}.two button[aria-pressed=true]{background:var(--ink);color:#18171a}
+.six{margin-top:12px}.six .pair{padding:6px;border-radius:26px}.hint{color:#ffd084;font-size:15px;padding:2px 14px 8px;line-height:1.55}.do>div>.hint{padding:8px 4px 0}
+.okbox{display:flex;gap:14px;margin-top:26px}.okbox b{font-weight:600}.okbox p{color:#ddd6cb}
+.line{padding:13px 0;border-top:1px solid var(--line)}.line b{font-weight:600}
+.roles,.sorts{display:grid;gap:9px;margin-top:22px}.roles>div,.loop li{display:grid;grid-template-columns:50px 1fr;gap:15px;align-items:center}.roles>div{background:var(--card);border-radius:28px;padding:16px}.roles .i,.loop .i{width:50px;height:50px;border-radius:19px;display:grid;place-items:center;background:var(--card2)}.roles>div:first-child{background:linear-gradient(200deg,#a02c3c,#6d1a27)}.roles b,.loop b{font-size:18px;font-weight:600}.roles p,.loop p{color:#d3ccc1;line-height:1.55;font-size:16px}
+.loop{list-style:none;margin:24px 0 0;padding:0}.loop li{position:relative;padding-bottom:24px}.loop li:not(:last-child)::before{content:"";position:absolute;inset-inline-start:24px;top:52px;bottom:2px;width:2px;background:#ffffff38}.loop li:nth-child(2) .i,.loop li:nth-child(4) .i{background:linear-gradient(200deg,#a02c3c,#6d1a27)}.loop li:nth-child(3) .i{background:var(--ink);color:#18171a}
+.sort{background:var(--card);border-radius:28px;padding:17px 18px}.sort .sq{font-weight:600;font-size:18px;margin-bottom:12px}.sort.seen{background:none;border:1px solid var(--line)}.sort.seen .sq{margin-bottom:4px}.sort.seen p:last-child{color:#ddd6cb}
+.maps{margin-top:22px}.maps>div{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:13px 0;border-top:1px solid var(--line);align-items:center}.maps span{color:#d3ccc1}.maps b{font-weight:600}
+.terms{margin:0}.terms dt{font-weight:600;padding-top:13px;border-top:1px solid var(--line)}.terms dd{margin:2px 0 13px;color:var(--mute)}
+details svg.ic{width:22px;height:22px}
 </style>
 </head>
 <body>
 <main id="app"></main>
-<script src="data.js?v=81b99b4a"></script>
-<script src="brand.js?v=056205b6"></script>
+<script src="data.js?v=e0a8edb1"></script>
+<script src="brand.js?v=9aa79924"></script>
 <script src="mind.js?v=cb361432"></script>
 <script>
 {
-const VERSION = '39f937c3';
+const VERSION = 'fced2e2d';
 const $ = s => document.querySelector(s), app = $('#app');
 // عنصر من غير HTML خام: أي كلام من المستخدم بيتحط كنص
 const el = (tag, props = {}, ...kids) => {
   const [t, ...cls] = tag.split('.'), e = document.createElement(t || 'div');
   if (cls.length) e.className = cls.join(' ');
   for (const [k, v] of Object.entries(props)) k.startsWith('on') ? e[k] = v : k in e ? e[k] = v : e.setAttribute(k, v);
-  e.append(...kids.flat().filter(x => x != null && x !== false)); return e;
+  e.append(...kids.flat().filter(x => x != null && x !== false && x !== '')); return e;
 };
 const svg = h => { const t = document.createElement('template'); t.innerHTML = h; return t.content.firstElementChild };
 const icon = k => svg(`<svg class="ic" viewBox="0 0 256 256" aria-hidden="true">${IC[k]}</svg>`); // رسومات ثابتة من brand.js بس
-const list = a => el('ul.todo', {}, a.map(t => el('li', {}, t)));
 const str = v => typeof v === 'string' ? v : '';
 
-/* الحفظ على الجهاز */
-const KEY = 'first-client-2', fresh = () => ({ v: 2, steps: {}, sent: 0 });
-let S = fresh(), tab = null;
-const adopt = s => { S = { ...fresh(), ...s }; S.steps ||= {} };
+/* الحفظ على الجهاز. f = اللي كتبه، tick = الخطوات اللي علّم عليها، at = وصل لأنهي كارت */
+const KEY = 'first-client-3', fresh = () => ({ v: 3, f: {}, tick: {}, at: {}, done: {}, have: {}, sort: {} });
+let S = fresh();
+const adopt = s => { S = { ...fresh(), ...s }; for (const k of ['f', 'tick', 'at', 'done', 'have', 'sort']) S[k] ||= {} };
 try {
-  const s = JSON.parse(localStorage.getItem(KEY)), o = JSON.parse(localStorage.getItem('first-client'));
-  if (s?.steps) adopt(s);
-  // اللي كان عدّى خطوات في أول نسخة: نفس الخطوات اتزقت واحدة
-  else if (o?.steps) for (const [n, k] of [[1, 'q1'], [2, 'sum'], [3, 'who'], [4, 'idea'], [5, 'pick']]) if (o.steps[n]?.done) S.steps[n + 1] = { done: true, code: true, res: o.steps[n].work?.[k] || '' };
+  const s = JSON.parse(localStorage.getItem(KEY)), o = JSON.parse(localStorage.getItem('first-client-2'));
+  if (s?.f) adopt(s);
+  else if (o?.steps) ['chat', 'ask', 'answers', 'who', 'idea', 'name'].forEach((id, i) => { const x = o.steps[i + 1]; if (!x?.done) return; S.done[id] = true; const k = { who: 'who', idea: 'idea', name: 'pick' }[id]; if (k && x.res) S.f[k] = x.res }); // اللي خلصه في النسخة اللي فاتت
 } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch {} };
-const ALL = STEPS.map((_, i) => i + 1), LAST = STEPS.length, st = n => (S.steps[n] ??= {});
-const done = n => !!S.steps[n]?.done, open = n => n === 1 || done(n) || done(n - 1);
+const ids = STAGES.map(s => s.id), nowStage = () => STAGES.findIndex(s => !S.done[s.id]);
+const canOpen = i => i >= 0 && (S.done[ids[i]] || i === nowStage());
+const maxCard = i => S.done[ids[i]] ? STAGES[i].cards.length - 1 : Math.min(S.at[ids[i]] || 0, STAGES[i].cards.length - 1);
 
-/* الكود بيديه مانا بعد ما يراجع. الصفحة عارفة بصمته بس، مش هو نفسه */
-const HASH = [851138579, 3111738210, 2891940434, 1710747286, 1607317964, 395072074];
-const fnv = t => { let h = 2166136261; for (const c of new TextEncoder().encode(t)) h = Math.imul(h ^ c, 16777619) >>> 0; return h };
-const SENT = n => `خلصت الخطوة ${n}: ${STEPS[n - 1].t}.\n\nهبعت لك:\n${STEPS[n - 1].give.map(t => '- ' + t).join('\n')}\n\nراجعها، ولو تمام ابعت لي الكود.`;
-const share = async t => { try { await navigator.clipboard.writeText(t); return true } catch { const a = el('textarea', { value: t, style: 'position:fixed;opacity:0' }); document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok } };
+const copyText = async t => { try { await navigator.clipboard.writeText(t); return true } catch { const a = el('textarea', { value: t, style: 'position:fixed;opacity:0' }); document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok } };
+const AT = { here: ['book', 'إنت هنا في الصفحة'], claude: ['chat', 'روح لـ Claude'], wa: ['send', 'كلّم مانا على WhatsApp'], out: ['eye', 'بص برا وارجع'] };
+const LINK = { claude: ['https://claude.ai/', 'افتح Claude'], projects: ['https://claude.ai/projects', 'افتح Claude'] };
 
-/* التنقل */
+/* التنقل: #ask-2 يعني مرحلة الأسئلة، الكارت التاني */
 const go = h => { if (location.hash === '#' + h) route(); else location.hash = h };
-function route() { const m = /^#step-(\d)$/.exec(location.hash); m && +m[1] <= LAST && +m[1] && open(+m[1]) ? step(+m[1]) : home() }
-addEventListener('hashchange', () => { tab = null; route(); scrollTo(0, 0) });
+function route() {
+  const m = /^#([a-z]+)-(\d+)$/.exec(location.hash), i = m ? ids.indexOf(m[1]) : -1;
+  if (m && canOpen(i) && +m[2] >= 1 && +m[2] - 1 <= maxCard(i)) card(i, +m[2] - 1); else home();
+}
+addEventListener('hashchange', () => { route(); scrollTo(0, 0) });
 let mind = null, shown = 0;
 const clearMind = () => { mind?.end(); mind = null };
 
-/* الرئيسية: النقط بتترتب مع كل خطوة بتعدي */
-const LOOK = [
-  [0, 'شركة من غير اسم', 'شركة تمويل جديدة في مصر، محدش يعرفها لسه. هتشتغل عليها مع Claude من أول شات لحد اسمها.'],
-  [.35, 'مكان الشغل جاهز', 'بقيت تعرف تتكلم مع Claude. دلوقتي جهّز أسئلة العميل.'],
-  [.6, 'الأسئلة جاهزة', 'اقعد قدام صاحب الشركة واسمع.'],
-  [1, 'الدوشة اترتبت', 'كلام العميل بقى معلومات. اختار هتكلم مين.'],
-  [2, 'لقيت الشخص', 'واحد من وسط الزحمة. إيه الجملة اللي هتقولها له؟'],
-  [3, 'بقى فيه فكرة', 'فاضل اسم يشيلها.'],
-  [4, 'وده اسمها', 'اقرا الورقة مرة أخيرة، وابعتها.']
-];
-const ICON = ['chat', 'edit', 'msg', 'user', 'idea', 'text'];
+/* الرئيسية: النقط بتترتب مع كل مرحلة */
+const LOOK = [[0, 'شركة من غير اسم', 'هتمشي معاها خطوة خطوة لحد ما يبقى ليها اسم.'], [.15, 'فهمت الدنيا', 'دلوقتي نجهّز Claude للشغل.'], [.35, 'Claude جاهز', 'نسأل العميل بقى.'], [.6, 'الأسئلة اتبعتت', 'نحوّل الإجابات لشغل.'], [1, 'الدوشة اترتبت', 'نختار هنكلم مين.'], [2, 'لقيت الشخص', 'هنقول له إيه؟'], [3, 'بقى فيه فكرة', 'فاضل اسم يشيلها.'], [4, 'وده اسمها', 'مستني رأي مانا في شغلك.']];
 function home() {
-  const now = ALL.find(n => !done(n)), lvl = ALL.filter(done).length, pick = done(LAST) ? str(st(LAST).res).trim().slice(0, 24) : '', [at, h, p] = LOOK[lvl];
+  const now = nowStage(), lvl = now < 0 ? STAGES.length : now, name = S.done.name ? str(S.f.pick).trim().slice(0, 24) : '', [at, h, p] = LOOK[lvl];
   clearMind();
-  const cv = el('canvas.mind', { role: 'img', 'aria-label': pick ? 'اسم الشركة مكتوب بالنقط: ' + pick : 'نقط بتترتب كل ما تعدي خطوة' });
-  const rows = STEPS.map((s, i) => {
-    const n = i + 1, d = done(n), o = open(n);
-    return el('button.st' + (n === now ? '.now' : d ? '.ok' : '.lock'), { type: 'button', disabled: !o, onclick: () => go('step-' + n) }, el('span.i', {}, icon(ICON[i])), el('b', {}, s.t), el('span.e', {}, icon(d ? 'check' : o ? 'go' : 'lock')),
-      el('p.u', {}, d ? str(st(n).res) : o ? s.sub : `بتتفتح لما تعدّي «${STEPS[i - 1].t}»`));
+  const cv = el('canvas.mind', { role: 'img', 'aria-label': name ? 'اسم الشركة مكتوب بالنقط: ' + name : 'نقط بتترتب مع كل مرحلة' });
+  const rows = STAGES.map((s, i) => {
+    const d = S.done[s.id], o = canOpen(i), n = s.cards.length, c = maxCard(i);
+    return el('button.st' + (i === now ? '.now' : d ? '.ok' : '.lock'), { type: 'button', disabled: !o, onclick: () => go(`${s.id}-${d ? 1 : c + 1}`) }, el('span.i', {}, icon(s.icon)), el('b', {}, s.t), el('span.e', {}, icon(d ? 'check' : o ? 'go' : 'lock')),
+      el('p', {}, d ? s.out : i === now && c ? `وصلت للكارت ${c + 1} من ${n}: ${s.cards[c].t}` : s.s));
   });
-  app.replaceChildren(el('section.hero', {}, el('div.wrap', {}, el('div.top', {}, svg(ZW), el('span.chip', {}, `${lvl} من ${LAST}`))), cv,
-    el('div.wrap.say', {}, el('h1.enter', {}, h), el('p', {}, p), now ? el('button.btn.wide', { type: 'button', onclick: () => go('step-' + now) }, `${S.steps[now]?.seen ? 'كمّل' : 'ابدأ'}: ${STEPS[now - 1].t}`) : '')),
-    el('section.sheet.wrap', {}, el('h2', {}, 'الخطوات'), ...rows, now ? '' : finish(),
-      el('div.next', {}, el('p', {}, 'لما مانا يوافق على ورقتك، بيتفتح اللي بعدها:'), el('ul', {}, LATER.map(x => el('li', {}, x)))), backup(),
-      el('p.small.mute', { style: 'margin-top:26px' }, 'صاحب الشركة وكل أرقامها خيالية، للتدريب.')));
-  mind = Mind(cv); mind.set(at, pick, shown); shown = at;
-}
-const paper = () => ['ورقة البراند', '', ...[...ALL].reverse().slice(0, -1).map(n => `${STEPS[n - 1].out.replace('؟', '')}: ${str(st(n).res).trim()}`), '', `الـ skills اللي عملتها: ${LAST}`, 'التفاصيل كلها في شات الشركة.'].join('\n');
-function finish() {
-  return el('div.box', {}, el('h2', {}, S.sent ? 'الورقة اتبعتت' : 'الورقة جاهزة'), el('p.mute', {}, S.sent ? 'مستني رأي مانا. لو طلب تعديل، ارجع لشات الشركة وصلّحه.' : 'لو مقتنع بكل سطر فيها، ابعتها لمانا.'),
-    el('div.acts', {}, el('button.btn.wide', { type: 'button', onclick: async () => { const t = paper(); try { if (navigator.share) await navigator.share({ text: t }); else { await share(t); window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener') } S.sent = Date.now(); save(); home() } catch {} } }, S.sent ? 'ابعتها تاني' : 'ابعت الورقة لمانا')));
+  app.replaceChildren(el('section.hero', {}, el('div.wrap', {}, el('div.top', {}, svg(ZW), el('span.chip', {}, `${lvl} من ${STAGES.length}`))), cv,
+    el('div.wrap.say', {}, el('h1.enter', {}, h), el('p', {}, p), now >= 0 ? el('button.btn.wide', { type: 'button', onclick: () => go(`${ids[now]}-${maxCard(now) + 1}`) }, maxCard(now) ? 'كمّل من مكان ما وقفت' : 'ابدأ') : '')),
+    el('section.sheet.wrap', {}, el('h2', {}, 'المراحل'), ...rows,
+      el('details', {}, el('summary', {}, icon('book'), 'كلمات هتقابلك'), el('dl.terms', {}, Object.values(TERMS).flatMap(([a, b]) => [el('dt', {}, a), el('dd', {}, b)]))),
+      now < 0 ? el('div.next', {}, el('p', {}, 'المرحلة الجاية:'), el('ul', {}, LATER.map(x => el('li', {}, x)))) : '', backup()));
+  mind = Mind(cv); mind.set(at, name, shown); shown = at;
 }
 function backup() {
   const ta = el('textarea', { id: 'restore', rows: 3, placeholder: 'الصق النسخة هنا' }), m = el('p.small', { role: 'status', style: 'margin-top:10px' });
-  return el('details', {}, el('summary', {}, 'تقدمك محفوظ على الجهاز ده'), el('p.small.mute', { style: 'margin-bottom:14px' }, 'لو هتغيّر الموبايل أو هتغيب كام يوم، خد نسخة وابعتها لنفسك.'),
-    el('button.btn.g.sm', { type: 'button', onclick: async () => { m.textContent = await share('ZEHN2:' + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(S))))) ? 'اتنسخت. ابعتها لنفسك.' : 'النسخ ما اشتغلش.' } }, 'انسخ نسخة'), el('label', { htmlFor: 'restore' }, 'رجّع نسخة'), ta,
-    el('div.acts', {}, el('button.btn.g.sm', { type: 'button', onclick: () => { try { const s = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(ta.value.trim().replace(/^ZEHN2:/, '')), c => c.charCodeAt(0)))); if (!s?.steps) throw 0; adopt(s); save(); home() } catch { m.textContent = 'النسخة دي مش كاملة.' } } }, 'رجّعها')), m);
+  return el('details', { style: 'margin-top:10px' }, el('summary', {}, 'تقدمك محفوظ على الجهاز ده'), el('p.small.mute', { style: 'margin-bottom:14px' }, 'لو هتغيّر الموبايل أو هتغيب كام يوم، خد نسخة وابعتها لنفسك.'),
+    el('button.btn.g.sm', { type: 'button', onclick: async () => { m.textContent = await copyText('ZEHN3:' + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(S))))) ? 'اتنسخت. ابعتها لنفسك.' : 'النسخ ما اشتغلش.' } }, 'انسخ نسخة'), el('label', { htmlFor: 'restore' }, 'رجّع نسخة'), ta,
+    el('div.acts', {}, el('button.btn.g.sm', { type: 'button', onclick: () => { try { const s = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(ta.value.trim().replace(/^ZEHN3:/, '')), c => c.charCodeAt(0)))); if (!s?.f) throw 0; adopt(s); save(); home() } catch { m.textContent = 'النسخة دي مش كاملة.' } } }, 'رجّعها')), m);
 }
 
-/* الخطوة */
-function step(n) {
+/* الكارت: مكانه فين، يعمل إيه واحدة واحدة، وهيعرف إزاي إنها تمت */
+function card(i, c) {
   clearMind();
-  const s = STEPS[n - 1], x = st(n); tab ||= 'work'; // على الشغل على طول، والاختبار والدرس مراجع. القفل بين الخطوات بالكود بس
-  const back = icon('go'); back.style.transform = 'scaleX(-1)';
-  const t = (k, name) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(tab === k), onclick: () => { tab = k; step(n) } }, name);
-  const body = el('div.enter');
-  app.replaceChildren(el('div.wrap', {}, el('div.sh', {}, el('div.top', {}, el('button.back', { type: 'button', 'aria-label': 'ارجع للخطوات', onclick: () => go('home') }, back), el('span.mute', {}, `الخطوة ${n} من ${LAST}`)), el('h1', {}, s.t), el('p', {}, s.sub)),
-    el('div.seg', { role: 'tablist' }, t('work', 'الشغل'), t('quiz', 'الاختبار'), t('les', 'الدرس')), body));
-  ({ les: lesson, quiz, work })[tab](n, body);
-}
-const show = (n, k) => { tab = k; step(n); scrollTo(0, 0) };
-/* الدرس: فكرة واحدة على الشاشة */
-function lesson(n, box, at = 0) {
-  const L = STEPS[n - 1].lesson, l = L[at], last = at === L.length - 1, move = k => { lesson(n, box, k); scrollTo({ top: Math.min(scrollY, 150) }) };
-  box.replaceChildren(el('div.bars', { role: 'img', 'aria-label': `${at + 1} من ${L.length}` }, L.map((_, i) => el('i' + (i <= at ? '.on' : '')))),
-    el('section.les.enter', {}, el('h2', {}, l.h), l.p && el('p', {}, l.p), l.list && el('ul', {}, l.list.map(i => el('li', {}, i))),
-      (l.bad || l.good) && el('div.cmp', {}, l.bad && el('div.bad', {}, l.bad), l.good && el('div.good', {}, l.good)), l.why && el('p.mute', {}, l.why),
-      l.src && el('p.small.mute', { style: 'font-size:14.5px;margin-top:14px' }, 'المصدر: ', el('a', { href: l.src[1], target: '_blank', rel: 'noopener' }, l.src[0]))),
-    el('div.bar', {}, at > 0 && el('button.btn.g', { type: 'button', onclick: () => move(at - 1) }, 'السابق'),
-      el('button.btn', { type: 'button', onclick: () => { if (!last) return move(at + 1); show(n, 'work') } }, last ? 'ارجع للشغل' : 'التالي')));
-}
-/* الاختبار: السؤال الغلط بيرجع تاني لحد ما يتجاوب صح */
-function quiz(n, box) {
-  const s = STEPS[n - 1], x = st(n), queue = x.quiz ? [] : s.quiz.map((_, i) => i);
-  const end = () => box.replaceChildren(el('p.q', {}, 'عدّيت الاختبار.'), el('p.mute', { style: 'margin-top:8px' }, 'دلوقتي طبّق الكلام ده مع Claude.'), el('div.acts', {}, el('button.btn.wide', { type: 'button', onclick: () => show(n, 'work') }, 'ارجع للشغل')));
+  const s = STAGES[i], k = s.cards[c], n = s.cards.length, id = `${s.id}-${c}`, ticks = new Set(S.tick[id] || []), last = c === n - 1;
+  const [ic, where] = AT[k.at], msgOf = () => (k.skill ? SKILL(k.skill, S.have[k.skill.id]) : k.msg)(S.f);
+  const nag = el('p.pen.nag', { role: 'alert' }), stepEls = [];
+  const tick = (j, on) => { on ? ticks.add(j) : ticks.delete(j); S.tick[id] = [...ticks]; save(); const b = stepEls[j]?.querySelector('.tk'); b?.setAttribute('aria-pressed', String(on)); stepEls[j]?.classList.toggle('did', on); nag.textContent = '' };
+  // الخانات اللي الرسالة محتاجاها ولسه فاضية
+  const holes = () => (k.do || []).filter(d => d.f && !d.f.opt && !str(S.f[d.f.k]).trim()).map(d => d.t);
+  const preview = el('div.msgbox.u'), paint = () => { if (k.msg || k.skill) { preview.replaceChildren(...msgOf().split(/(undefined)/).map(t => t === 'undefined' ? el('mark', {}, '........') : t)) } };
+
+  const field = (f, j) => {
+    const warn = el('p.hint', { hidden: true }), ta = el('textarea', { id: 'f-' + f.k, rows: f.rows, value: str(S.f[f.k]), placeholder: f.ph, oninput: () => { S.f[f.k] = ta.value; save(); paint(); document.querySelectorAll('p.pen.small').forEach(p => p.textContent = ''); if (ta.value.trim().length > 1 && !ticks.has(j) && !f.many) tick(j, true); check() } });
+    const check = () => { const v = ta.value.trim(), t = !f.check || !v ? '' : NOT_US.test(v) ? 'ده شكله مش تسويق. هيغيّر إيه في الإعلان أو الاسم؟ لو مفيش، امسحه.' : /^(هل|ممكن تقول|عندكم|عندك|فيه)\s/.test(v) ? 'ده رده آه أو لأ. ابدأه بـ «احكيلي» أو «إيه» أو «مين».' : ''; warn.textContent = t; warn.hidden = !t };
+    check(); return [ta, warn];
+  };
+  const six = j => el('div.six', {}, [1, 2, 3, 4, 5, 6].map(q => { const [ta, w] = field({ k: 'q' + q, rows: 2, ph: 'سؤال ' + q, check: 1, many: 1 }, j); ta.setAttribute('aria-label', 'سؤال ' + q); ta.addEventListener('input', () => { const full = [1, 2, 3, 4, 5, 6].every(x => str(S.f['q' + x]).trim().length > 5); if (full !== ticks.has(j)) tick(j, full) }); return el('div.pair', {}, ta, w) }));
+  const sendBtn = (d, j) => {
+    const a = el('a.btn.wide', { target: '_blank', rel: 'noopener' }, icon(d.go === 'wa' ? 'send' : 'chat'), d.go === 'wa' ? 'ابعتها على WhatsApp' : LINK[d.go][1]);
+    a.onclick = e => { if (d.go === 'wa') { const h = holes(); if (h.length) { e.preventDefault(); nag.textContent = ''; note.textContent = 'املا الأول: ' + h[0]; return } a.href = 'https://wa.me/?text=' + encodeURIComponent(msgOf()) } note.textContent = ''; tick(j, true) };
+    a.href = d.go === 'wa' ? 'https://wa.me/' : LINK[d.go][0]; const note = el('p.pen.small', { role: 'status' }); return [a, note];
+  };
+  const copyBtn = j => {
+    const st = el('p.small.mute', { role: 'status', style: 'margin-top:8px' });
+    return [preview, el('button.btn.g.wide', { type: 'button', style: 'margin-top:10px', onclick: async () => { const h = holes(); if (h.length) { st.className = 'pen small'; st.textContent = 'املا الأول: ' + h[0]; return } const ok = await copyText(msgOf()); st.className = 'small mute'; st.textContent = ok ? 'اتنسخت. الخطوة اللي بعدها تحت.' : 'النسخ ما اشتغلش. جرب تاني.'; if (ok) tick(j, true) } }, icon('copy'), 'انسخ')].concat(st);
+  };
+  const pick = j => { const w = el('div.two'), draw = () => w.replaceChildren(...[[true, 'عندي'], [false, 'لسه']].map(([v, t]) => el('button', { type: 'button', 'aria-pressed': String(S.have[k.skill.id] === v), onclick: () => { S.have[k.skill.id] = v; save(); draw(); paint(); tick(j, true) } }, t))); draw(); return w };
+
+  (k.do || []).forEach((d, j) => {
+    const o = typeof d === 'string' ? { t: d } : d;
+    stepEls.push(el('li.do' + (ticks.has(j) ? '.did' : ''), {}, el('button.tk', { type: 'button', 'aria-pressed': String(ticks.has(j)), 'aria-label': 'علّم إنك عملتها: ' + o.t, onclick: () => tick(j, !ticks.has(j)) }, el('span', {}, String(j + 1)), icon('check')),
+      el('div', {}, o.f ? el('label', { htmlFor: 'f-' + o.f.k }, o.t, o.f.opt && el('small', {}, 'لو مش محتاجها سيبها')) : el('p.dt', {}, o.t), o.pick && pick(j), o.f && field(o.f, j), o.six && six(j), o.m && copyBtn(j), o.go && sendBtn(o, j))));
+  });
+  paint();
   const next = () => {
-    if (!queue.length) { x.quiz = true; save(); return end() }
-    const q = s.quiz[queue[0]], why = el('p', { hidden: true }, q.w), cont = el('button.btn', { type: 'button', hidden: true, onclick: next }, 'كمّل'), les = el('button.ln', { type: 'button', hidden: true, onclick: () => show(n, 'les') }, 'افتح الدرس');
-    const opts = q.o.map((o, k) => [o, k]).sort(() => Math.random() - .5).map(([o, k]) => el('button', { type: 'button', 'data-k': k, onclick: ev => {
-      const ok = k === 0; for (const b of opts) { b.disabled = true; if (ok && b.dataset.k === '0') b.className = 'right' }
-      if (ok) queue.shift(); else { ev.currentTarget.className = 'wrong'; queue.push(queue.shift()) }
-      why.textContent = ok ? q.w : 'مش دي. ' + q.w + ' السؤال هيرجع لك تاني.'; why.hidden = cont.hidden = false; les.hidden = ok; cont.focus();
-    } }, o));
-    box.replaceChildren(el('p.mute.small', {}, queue.length === 1 ? 'آخر سؤال' : `فاضل ${queue.length} أسئلة`), el('p.q', {}, q.q), el('div.opts', {}, opts), why, el('div.acts', {}, cont, les));
+    const left = stepEls.findIndex((_, j) => !ticks.has(j));
+    if (left >= 0) { nag.textContent = `فاضل رقم ${left + 1}. اعمله وعلّم عليه.`; stepEls[left].scrollIntoView({ behavior: 'smooth', block: 'center' }); return }
+    if (k.sort && SORT.some((_, q) => S.sort[q] == null)) { nag.textContent = 'جرّب عليهم كلهم الأول.'; return }
+    if (!last) { S.at[s.id] = Math.max(S.at[s.id] || 0, c + 1); save(); return go(`${s.id}-${c + 2}`) }
+    S.done[s.id] = true; save(); go('home');
   };
-  next();
+  app.replaceChildren(el('div.wrap', {}, el('div.sh', {}, el('div.top', {}, el('button.back', { type: 'button', 'aria-label': 'ارجع للمراحل', onclick: () => go('home') }, flip()), el('span.mute.pos', {}, el('bdi', {}, s.t), el('bdi.chip2', {}, `${c + 1} من ${n}`)))),
+    el('div.bars', { role: 'img', 'aria-label': `${c + 1} من ${n}` }, s.cards.map((_, q) => el('i' + (q <= c ? '.on' : '')))),
+    el('div.enter', {}, el('div.at.' + k.at, {}, icon(ic), where), el('h1.ct', {}, k.t), el('p.cp', {}, k.p),
+      k.roles && roles(), k.loop && loop(), k.sort && sorter(),
+      k.list && el('ul.todo', {}, k.list.map(t => el('li', {}, t))),
+      (k.bad || k.good) && el('div.cmp', {}, el('div.bad', {}, k.bad), el('div.good', {}, k.good)), k.why2 && el('p.mute', { style: 'margin-top:12px' }, k.why2),
+      k.rows && el('div.maps', {}, k.rows.map(([a, b]) => el('div', {}, el('span', {}, a), el('b', {}, b)))),
+      stepEls.length ? [el('h2.part', {}, 'اعمل دول بالترتيب'), el('ol.steps', {}, stepEls)] : '',
+      k.ok && el('div.box.okbox', {}, icon('check'), el('div', {}, el('b', {}, 'تبقى تمام لما:'), el('p', {}, k.ok))),
+      k.why && el('details', {}, el('summary', {}, 'ليه كتبنا الرسالة كده؟'), k.why.map(([a, b]) => el('div.line', {}, el('b', {}, a), el('p.mute', {}, b)))),
+      help(k, s)),
+    el('div.bar', {}, nag, c > 0 && el('button.btn.g', { type: 'button', onclick: () => go(`${s.id}-${c}`) }, 'السابق'), el('button.btn', { type: 'button', onclick: next }, last ? 'خلصت المرحلة' : stepEls.length ? 'عملتهم، كمّل' : 'فهمت، كمّل'))));
 }
-/* الشغل بيتم في شات الشركة، ومانا بيراجع ويدي الكود */
-function copier(label, text, tipText) {
-  const tip = el('p.small.mute', { role: 'status', style: 'margin-top:10px' });
-  return [el('div.acts', {}, el('button.btn.g.sm', { type: 'button', onclick: async () => { tip.textContent = await share(text) ? tipText : 'النسخ ما اشتغلش. جرب تاني.' } }, label), el('a.btn.g.sm', { href: 'client.txt', download: 'client.txt' }, 'أو نزّله وارفعه')), tip];
+const flip = () => { const s = icon('go'); s.style.transform = 'scaleX(-1)'; return s };
+function help(k, s) {
+  const st = el('p.small.mute', { role: 'status', style: 'margin-top:8px' });
+  const ask = `أنا واقف في حاجة اسمها «${k.t}» وأنا بشتغل على شركة التمويل.\nالمطلوب مني: ${k.p}\n\nاشرحها لي كأني أول مرة أشتغل تسويق، بمثال من محل في الشارع، في 5 سطور. وبعدها قول لي أول حاجة أعملها بإيدي.`;
+  return el('details', {}, el('summary', {}, icon('warn'), 'واقف أو مش فاهم؟'), (k.terms || []).map(t => el('div.line', {}, el('b', {}, 'يعني إيه ' + TERMS[t][0] + '؟'), el('p.mute', {}, TERMS[t][1]))), (k.stuck || []).map(([a, b]) => el('div.line', {}, el('b', {}, a), el('p.mute', {}, b))),
+    el('div.line', {}, el('b', {}, 'لسه مش واضحة؟'), el('p.mute', {}, 'انسخ السؤال ده وابعته لـ Claude، هيشرحها لك بطريقة تانية.')), el('div.acts', { style: 'margin-top:12px' }, el('button.btn.g.sm', { type: 'button', onclick: async () => { st.textContent = await copyText(ask) ? 'اتنسخ. الصقه في شات الشركة.' : 'النسخ ما اشتغلش.' } }, icon('copy'), 'انسخ السؤال')), st);
 }
-/* خريطة الـ skills: بتعمل إيه وإمتى، من غير نصها الجاهز */
-const skill = (k, n, isOpen) => el('details.sk' + (k.step === n ? '.me' : ''), { open: !!isOpen }, el('summary', {}, el('div', {}, el('b', {}, k.n), el('span', {}, k.d)), el('em', {}, k.step === n ? 'دلوقتي' : k.step && done(k.step) ? 'معاك' : k.step ? `خطوة ${k.step}` : 'بعدين')),
-  el('dl', {}, el('dt', {}, 'شغل مين'), el('dd', {}, k.who), el('dt', {}, 'بتديها'), el('dd', {}, k.in), el('dt', {}, 'بتطلع'), el('dd', {}, k.out), el('dt', {}, 'تناديها'), el('dd', {}, `«${k.say}»`)));
-function skills(n) {
-  if (n > 1) { const k = SKILLS.find(k => k.step === n); return k ? el('div.part', {}, el('h2', {}, 'الـ skill بتاعة الخطوة دي'), skill(k, n, true)) : '' }
-  return el('div.part', {}, el('h2', {}, `الـ ${SKILLS.length} skills اللي هتحتاجهم`), el('p.mute', { style: 'margin:4px 0 12px' }, 'كل skill زي موظف ليه شغلانة واحدة. هتبني واحدة في كل خطوة، وإنت اللي هتكتب اللي جواها. افتح أي واحدة تعرف بتشتغل إزاي.'), ...SKILLS.map(k => skill(k, n)));
-}
-function work(n, box) {
-  const s = STEPS[n - 1], x = st(n), slot = el('div'), out = el('p', { role: 'status', style: 'margin-top:10px' });
-  const code = el('input', { id: 'code', autocomplete: 'off', autocapitalize: 'characters', spellcheck: false, maxLength: 8, placeholder: 'الكود', dir: 'ltr', 'aria-label': 'الكود' });
-  const win = () => {
-    const ta = el('textarea', { id: 'out', rows: n === LAST ? 1 : 3, value: str(x.res), oninput: () => { x.res = ta.value; save() } }), e = el('p.pen', { style: 'margin-top:10px' });
-    slot.replaceChildren(el('div.verdict.ok', { style: 'margin-top:26px' }, el('h2', {}, 'عدّى'), el('p', {}, 'كده الخطوة دي بقت بتاعتك. اكتب النتيجة عشان تفضل قدامك.')), el('label', { htmlFor: 'out' }, s.out), ta, e,
-      el('div.acts', {}, el('button.btn.wide', { type: 'button', onclick: () => { if (ta.value.trim().length < 2) { e.textContent = 'اكتب النتيجة الأول.'; return } x.done = true; save(); go('home') } }, n < LAST ? 'افتح الخطوة اللي بعدها' : 'شوف اسم شركتك')));
-  };
-  const tryCode = () => {
-    const v = code.value.trim().toUpperCase(); if (!v) return;
-    if (fnv(v) === HASH[n - 1]) { x.code = true; save(); gate.hidden = true; win(); slot.scrollIntoView({ behavior: 'smooth', block: 'start' }); return }
-    out.className = 'pen'; out.textContent = HASH.includes(fnv(v)) ? 'ده كود خطوة تانية.' : 'الكود مش مظبوط. اتأكد منه مع مانا.';
-  };
-  code.onkeydown = e => { if (e.key === 'Enter') tryCode() };
-  const tip = el('p.small.mute', { role: 'status', style: 'margin-top:10px' });
-  const send = el('button.btn.wide', { type: 'button', onclick: async () => {
-    const t = SENT(n); x.seen = true; save();
-    try { if (navigator.share) await navigator.share({ text: t }); else { await share(t); window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener') } tip.textContent = 'ابعت السكرينات وراها، واستنى الكود.' } catch {}
-  } }, 'ابعت لمانا إنك خلصت');
-  const gate = el('div', { hidden: !!(x.code || x.done) },
-    el('div.box.part', {}, el('h2', {}, 'خلصت وشايفه قوي؟'), el('p.mute', { style: 'margin-top:4px' }, 'عدّي على القايمة اللي فوق بنفسك الأول. بعدها ابعت لمانا، ومعاها سكرينات الشغل.'), el('div.acts', {}, send), tip),
-    el('div.box', { style: 'margin-top:10px' }, el('h2', {}, 'معاك الكود؟'), el('p.mute', { style: 'margin-top:4px' }, 'مانا هيديهولك لما يوافق على شغلك، وبيفتح الخطوة اللي بعدها.'), el('div.enterc', {}, code, el('button.btn', { type: 'button', 'aria-label': 'جرّب الكود', onclick: tryCode }, icon('check'))), out));
-  box.append(el('div.box', {}, el('h2', {}, s.work), el('p', { style: 'margin-top:6px;color:#ddd6cb' }, s.brief)),
-    el('div.part', {}, el('h2', {}, 'هتعمل إيه'), list(s.give)),
-    skills(n), s.how ? el('details', { style: 'margin-top:14px' }, el('summary', {}, icon('book'), 'ألاقيهم فين؟'), list(s.how)) : '',
-    s.file ? el('div.box', { style: 'margin-top:18px' }, el('h2', {}, 'ملف المهندس طارق'), el('p.mute', { style: 'margin-top:4px' }, 'حط اللينك ده في رسالتك لـ Claude. ما تفتحهوش إنت، المعلومات دي شغلك تطلعها بالأسئلة.'), ...copier('انسخ لينك الملف', 'https://manaamir33-dev.github.io/zehn-health-check/train/client.txt', 'اتنسخ. اكتب رسالتك وحطه فيها.')) : '',
-    el('div.part', {}, el('h2', {}, 'هتعدّي لما'), list(s.crit)), gate, slot);
-  if (x.code || x.done) win();
-}
-// المتصفح بيحتفظ بالنسخة القديمة شوية: لو فيه أحدث منها، افتحها مرة واحدة
+const roles = () => el('div.roles', {}, [['user', 'إنت', 'الماركتير. بتسأل، وبتفهم، وبتختار، وبتقرر.'], ['msg', 'مانا', 'العميل: المهندس طارق، صاحب الشركة. أي معلومة عن الشركة عنده هو.'], ['chat', 'Claude', 'الفريق بتاعك. بيقترح ويكتب، بس ما يعرفش الشركة وما بيقررش.']].map(([i, a, b]) => el('div', {}, el('span.i', {}, icon(i)), el('div', {}, el('b', {}, a), el('p', {}, b)))));
+const loop = () => el('ol.loop', {}, [['book', 'الصفحة دي', 'بتقول لك تعمل إيه دلوقتي'], ['chat', 'Claude', 'تطلب منه، وتقرا رده'], ['send', 'مانا', 'تسأله لو ناقصك معلومة عن الشركة'], ['chat', 'Claude تاني', 'تديه رد مانا ويكمّل'], ['check', 'ترجع هنا', 'تعلّم إنك عملتها وتكمّل']].map(([i, a, b]) => el('li', {}, el('span.i', {}, icon(i)), el('div', {}, el('b', {}, a), el('p', {}, b)))));
+/* فرز الأسئلة: شغلنا ولا لأ. الرد بييجي فورًا، ومفيش سقوط */
+const sorter = () => el('div.sorts', {}, SORT.map(([q, yes, why], i) => {
+  const box = el('div.sort'), draw = () => { const a = S.sort[i], r = a != null; box.className = 'sort' + (r ? ' seen' : ''); box.replaceChildren(el('p.sq', {}, q), r ? el('p', {}, el('b', {}, (yes ? 'شغلنا. ' : 'مش شغلنا. ')), why) : el('div.two', {}, [[1, 'شغلنا'], [0, 'مش شغلنا']].map(([v, t]) => el('button', { type: 'button', onclick: () => { S.sort[i] = v; save(); draw() } }, t)))) };
+  draw(); return box;
+}));
+
+/* المتصفح بيحتفظ بالنسخة القديمة شوية: لو فيه أحدث منها، افتحها مرة واحدة */
 fetch('version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(v => { v = v.trim(); if (v && v !== VERSION && new URLSearchParams(location.search).get('v') !== v) location.replace(location.pathname + '?v=' + v + location.hash) }).catch(() => {});
-// أول ما اللينك يتفتح يدخل على شغل الخطوة اللي واقف فيها
-if (!location.hash) { const now = ALL.find(n => !done(n)); if (now) history.replaceState(null, '', '#step-' + now) }
+// أول ما اللينك يتفتح يدخل على الكارت اللي واقف فيه
+{ const i = nowStage(), m = /^#([a-z]+)-(\d+)$/.exec(location.hash); if (i >= 0 && location.hash !== '#home' && !(m && canOpen(ids.indexOf(m[1])))) history.replaceState(null, '', `#${ids[i]}-${maxCard(i) + 1}`) }
 route();
 }
 </script>
