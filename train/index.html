@@ -86,6 +86,7 @@ details{margin-top:30px;border-radius:28px;background:var(--card);padding:4px 20
 <script src="mind.js?v=cb361432"></script>
 <script>
 {
+const VERSION = '39f937c3';
 const $ = s => document.querySelector(s), app = $('#app');
 // عنصر من غير HTML خام: أي كلام من المستخدم بيتحط كنص
 const el = (tag, props = {}, ...kids) => {
@@ -244,6 +245,8 @@ function work(n, box) {
     el('div.part', {}, el('h2', {}, 'هتعدّي لما'), list(s.crit)), gate, slot);
   if (x.code || x.done) win();
 }
+// المتصفح بيحتفظ بالنسخة القديمة شوية: لو فيه أحدث منها، افتحها مرة واحدة
+fetch('version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(v => { v = v.trim(); if (v && v !== VERSION && new URLSearchParams(location.search).get('v') !== v) location.replace(location.pathname + '?v=' + v + location.hash) }).catch(() => {});
 // أول ما اللينك يتفتح يدخل على شغل الخطوة اللي واقف فيها
 if (!location.hash) { const now = ALL.find(n => !done(n)); if (now) history.replaceState(null, '', '#step-' + now) }
 route();
