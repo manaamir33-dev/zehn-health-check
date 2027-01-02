@@ -97,6 +97,11 @@ h2.part{margin-top:34px;margin-bottom:4px}
 .maps{margin-top:22px}.maps>div{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:13px 0;border-top:1px solid var(--line);align-items:center}.maps span{color:#d3ccc1}.maps b{font-weight:600}
 .terms{margin:0}.terms dt{font-weight:600;padding-top:13px;border-top:1px solid var(--line)}.terms dd{margin:2px 0 13px;color:var(--mute)}
 details svg.ic{width:22px;height:22px}
+.told{margin-top:26px}
+/* لينك مانا */
+.wb{position:sticky;top:0;z-index:30;background:var(--ink);color:#18171a;padding:calc(12px + env(safe-area-inset-top)) 20px 13px;display:flex;align-items:center;gap:14px;line-height:1.5}.wb .wl{flex:1}.wb b{font-weight:600;font-size:17px}.wb b.on::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--dot);margin-inline-end:8px}.wb p{font-size:15.5px}.wb .ws{color:#5d564d;font-size:14.5px}
+.wg{flex:none;max-width:130px;min-height:48px;border-radius:18px;background:#18171a;color:var(--ink);font-weight:600;font-size:15px;line-height:1.35;padding:8px 14px;text-align:center}.wg.alt{background:none;color:#18171a;border:1.5px solid #18171a55}
+.calm .enter,.calm .enter>*{animation:none!important;opacity:1;transform:none}.none{padding-top:60px}
 </style>
 </head>
 <body>
@@ -106,7 +111,7 @@ details svg.ic{width:22px;height:22px}
 <script src="mind.js?v=cb361432"></script>
 <script>
 {
-const VERSION = 'fced2e2d';
+const VERSION = 'bd48e3ff';
 const $ = s => document.querySelector(s), app = $('#app');
 // عنصر من غير HTML خام: أي كلام من المستخدم بيتحط كنص
 const el = (tag, props = {}, ...kids) => {
@@ -120,15 +125,16 @@ const icon = k => svg(`<svg class="ic" viewBox="0 0 256 256" aria-hidden="true">
 const str = v => typeof v === 'string' ? v : '';
 
 /* الحفظ على الجهاز. f = اللي كتبه، tick = الخطوات اللي علّم عليها، at = وصل لأنهي كارت */
+const WK = /^#mana-([a-f0-9]{32})$/.exec(location.hash)?.[1], WATCH = !!WK; // لينك مانا: نفس الصفحة، بتعرض اللي عند أحمد ومابتحفظش حاجة
 const KEY = 'first-client-3', fresh = () => ({ v: 3, f: {}, tick: {}, at: {}, done: {}, have: {}, sort: {} });
-let S = fresh();
+let S = fresh(), beat = () => {}, went = ''; // beat = بلّغ مانا بالمكان، went = راح Claude ولا WhatsApp
 const adopt = s => { S = { ...fresh(), ...s }; for (const k of ['f', 'tick', 'at', 'done', 'have', 'sort']) S[k] ||= {} };
-try {
+if (!WATCH) try {
   const s = JSON.parse(localStorage.getItem(KEY)), o = JSON.parse(localStorage.getItem('first-client-2'));
   if (s?.f) adopt(s);
   else if (o?.steps) ['chat', 'ask', 'answers', 'who', 'idea', 'name'].forEach((id, i) => { const x = o.steps[i + 1]; if (!x?.done) return; S.done[id] = true; const k = { who: 'who', idea: 'idea', name: 'pick' }[id]; if (k && x.res) S.f[k] = x.res }); // اللي خلصه في النسخة اللي فاتت
 } catch {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch {} };
+const save = () => { if (WATCH) return; beat(); try { localStorage.setItem(KEY, JSON.stringify(S)) } catch {} };
 const ids = STAGES.map(s => s.id), nowStage = () => STAGES.findIndex(s => !S.done[s.id]);
 const canOpen = i => i >= 0 && (S.done[ids[i]] || i === nowStage());
 const maxCard = i => S.done[ids[i]] ? STAGES[i].cards.length - 1 : Math.min(S.at[ids[i]] || 0, STAGES[i].cards.length - 1);
@@ -138,12 +144,14 @@ const AT = { here: ['book', 'إنت هنا في الصفحة'], claude: ['chat',
 const LINK = { claude: ['https://claude.ai/', 'افتح Claude'], projects: ['https://claude.ai/projects', 'افتح Claude'] };
 
 /* التنقل: #ask-2 يعني مرحلة الأسئلة، الكارت التاني */
-const go = h => { if (location.hash === '#' + h) route(); else location.hash = h };
+let at = '', pos = 'home'; // at = مكان المتابع، عشان لينكه يفضل زي ما هو
+const go = h => { if (WATCH) { at = h; route(); scrollTo(0, 0) } else if (location.hash === '#' + h) route(); else location.hash = h };
 function route() {
-  const m = /^#([a-z]+)-(\d+)$/.exec(location.hash), i = m ? ids.indexOf(m[1]) : -1;
-  if (m && canOpen(i) && +m[2] >= 1 && +m[2] - 1 <= maxCard(i)) card(i, +m[2] - 1); else home();
+  const m = /^#([a-z]+)-(\d+)$/.exec(WATCH ? '#' + at : location.hash), i = m ? ids.indexOf(m[1]) : -1;
+  if (m && canOpen(i) && +m[2] >= 1 && +m[2] - 1 <= maxCard(i)) { pos = `${m[1]}-${+m[2]}`; card(i, +m[2] - 1) } else { pos = 'home'; home() }
+  beat();
 }
-addEventListener('hashchange', () => { route(); scrollTo(0, 0) });
+if (!WATCH) addEventListener('hashchange', () => { route(); scrollTo(0, 0) });
 let mind = null, shown = 0;
 const clearMind = () => { mind?.end(); mind = null };
 
@@ -162,7 +170,7 @@ function home() {
     el('div.wrap.say', {}, el('h1.enter', {}, h), el('p', {}, p), now >= 0 ? el('button.btn.wide', { type: 'button', onclick: () => go(`${ids[now]}-${maxCard(now) + 1}`) }, maxCard(now) ? 'كمّل من مكان ما وقفت' : 'ابدأ') : '')),
     el('section.sheet.wrap', {}, el('h2', {}, 'المراحل'), ...rows,
       el('details', {}, el('summary', {}, icon('book'), 'كلمات هتقابلك'), el('dl.terms', {}, Object.values(TERMS).flatMap(([a, b]) => [el('dt', {}, a), el('dd', {}, b)]))),
-      now < 0 ? el('div.next', {}, el('p', {}, 'المرحلة الجاية:'), el('ul', {}, LATER.map(x => el('li', {}, x)))) : '', backup()));
+      now < 0 ? el('div.next', {}, el('p', {}, 'المرحلة الجاية:'), el('ul', {}, LATER.map(x => el('li', {}, x)))) : '', backup(), el('p.small.mute.told', {}, 'مانا متابع معاك: شايف إنت واقف فين وكاتب إيه هنا.')));
   mind = Mind(cv); mind.set(at, name, shown); shown = at;
 }
 function backup() {
@@ -191,7 +199,7 @@ function card(i, c) {
   const six = j => el('div.six', {}, [1, 2, 3, 4, 5, 6].map(q => { const [ta, w] = field({ k: 'q' + q, rows: 2, ph: 'سؤال ' + q, check: 1, many: 1 }, j); ta.setAttribute('aria-label', 'سؤال ' + q); ta.addEventListener('input', () => { const full = [1, 2, 3, 4, 5, 6].every(x => str(S.f['q' + x]).trim().length > 5); if (full !== ticks.has(j)) tick(j, full) }); return el('div.pair', {}, ta, w) }));
   const sendBtn = (d, j) => {
     const a = el('a.btn.wide', { target: '_blank', rel: 'noopener' }, icon(d.go === 'wa' ? 'send' : 'chat'), d.go === 'wa' ? 'ابعتها على WhatsApp' : LINK[d.go][1]);
-    a.onclick = e => { if (d.go === 'wa') { const h = holes(); if (h.length) { e.preventDefault(); nag.textContent = ''; note.textContent = 'املا الأول: ' + h[0]; return } a.href = 'https://wa.me/?text=' + encodeURIComponent(msgOf()) } note.textContent = ''; tick(j, true) };
+    a.onclick = e => { if (d.go === 'wa') { const h = holes(); if (h.length) { e.preventDefault(); nag.textContent = ''; note.textContent = 'املا الأول: ' + h[0]; return } a.href = 'https://wa.me/?text=' + encodeURIComponent(msgOf()) } note.textContent = ''; went = d.go === 'wa' ? 'wa' : 'claude'; tick(j, true) };
     a.href = d.go === 'wa' ? 'https://wa.me/' : LINK[d.go][0]; const note = el('p.pen.small', { role: 'status' }); return [a, note];
   };
   const copyBtn = j => {
@@ -223,7 +231,7 @@ function card(i, c) {
       stepEls.length ? [el('h2.part', {}, 'اعمل دول بالترتيب'), el('ol.steps', {}, stepEls)] : '',
       k.ok && el('div.box.okbox', {}, icon('check'), el('div', {}, el('b', {}, 'تبقى تمام لما:'), el('p', {}, k.ok))),
       k.why && el('details', {}, el('summary', {}, 'ليه كتبنا الرسالة كده؟'), k.why.map(([a, b]) => el('div.line', {}, el('b', {}, a), el('p.mute', {}, b)))),
-      help(k, s)),
+      help(k, s), el('p.small.mute.told', {}, 'مانا متابع معاك: شايف إنت واقف فين وكاتب إيه هنا.')),
     el('div.bar', {}, nag, c > 0 && el('button.btn.g', { type: 'button', onclick: () => go(`${s.id}-${c}`) }, 'السابق'), el('button.btn', { type: 'button', onclick: next }, last ? 'خلصت المرحلة' : stepEls.length ? 'عملتهم، كمّل' : 'فهمت، كمّل'))));
 }
 const flip = () => { const s = icon('go'); s.style.transform = 'scaleX(-1)'; return s };
@@ -243,9 +251,74 @@ const sorter = () => el('div.sorts', {}, SORT.map(([q, yes, why], i) => {
 
 /* المتصفح بيحتفظ بالنسخة القديمة شوية: لو فيه أحدث منها، افتحها مرة واحدة */
 fetch('version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(v => { v = v.trim(); if (v && v !== VERSION && new URLSearchParams(location.search).get('v') !== v) location.replace(location.pathname + '?v=' + v + location.hash) }).catch(() => {});
+/* المتابعة: الصفحة بتقول لمانا أحمد واقف فين، ولينك مانا بيعرض نفس اللي قدام أحمد */
+const API = location.hostname === '127.0.0.1' ? '' : 'https://ecskijiruwesuwveheil.supabase.co', PUB = 'sb_publishable_Uqx0HiIy5SNBFIZgW5n5ag_IOrvqiGP';
+const rpc = (fn, a, keepalive) => fetch(`${API}/rest/v1/rpc/train_${fn}`, { method: 'POST', keepalive, headers: { 'content-type': 'application/json', apikey: PUB }, body: JSON.stringify(a) });
+const mem = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch { return null } };
+const newId = () => { const b = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join(''); return b.replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/, '$1-$2-$3-$4-$5') };
+const KIND = /iPhone|iPad/.test(navigator.userAgent) ? 'iPhone' : /Android/.test(navigator.userAgent) ? 'Android' : 'كمبيوتر';
+// أنهي خطوة في نص الشاشة، وأنهي شرح مفتوح
+const seeing = () => { let b = -1; document.querySelectorAll('.do').forEach((e, j) => { if (e.getBoundingClientRect().top <= innerHeight / 2) b = j }); return b };
+const opened = () => [...document.querySelectorAll('#app details')].flatMap((e, j) => e.open ? [j] : []);
+if (!WATCH && !mem('first-client-mana')) {
+  let me = mem('first-client-dev'), t, last = ''; if (!me) { me = newId(); mem('first-client-dev', me) }
+  const send = (force, away = document.hidden) => {
+    const body = { d: me, p: pos, a: away, j: { s: S, see: seeing(), open: opened(), went: away ? went : '', kind: KIND } }, x = JSON.stringify(body);
+    if (!force && x === last) return; last = x; rpc('beat', body, away && x.length < 30000).catch(() => { last = '' });
+  };
+  beat = () => { clearTimeout(t); t = setTimeout(send, 700) };
+  addEventListener('scroll', () => beat(), { passive: true }); app.addEventListener('toggle', () => beat(), true);
+  document.addEventListener('visibilitychange', () => { clearTimeout(t); if (!document.hidden) went = ''; send(true) });
+  addEventListener('pagehide', () => send(true, true)); addEventListener('pageshow', e => { if (e.persisted) { went = ''; send(true, false) } });
+  setInterval(() => { if (!document.hidden) send(true) }, 25000);
+}
+function watch() {
+  mem('first-client-mana', '1'); document.title = 'أحمد فين؟'; document.body.classList.add('watch');
+  const top = el('div.wb', { role: 'status' }); document.body.prepend(top);
+  let seats = null, skew = 0, free = false, hold = false, drawn = '', saw = null, bad = '', pickd = mem('first-client-seat');
+  const since = t => { const m = Math.max(0, Math.floor((Date.now() + skew - Date.parse(t)) / 6e4)), h = Math.floor(m / 60), d = Math.floor(h / 24), w = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${many}`; return m < 1 ? 'من أقل من دقيقة' : 'من ' + (d ? w(d, 'يوم', 'يومين', 'أيام', 'يوم') : h ? w(h, 'ساعة', 'ساعتين', 'ساعات', 'ساعة') : w(m, 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة')) };
+  const score = x => { const s = x.data.s || {}; return Object.keys(s.done || {}).length * 1e3 + Object.values(s.at || {}).reduce((a, b) => a + b, 0) * 20 + Object.values(s.tick || {}).flat().length };
+  const seat = () => seats.find(x => x.device === pickd) || [...seats].sort((a, b) => score(b) - score(a) || Date.parse(b.seen) - Date.parse(a.seen))[0];
+  const where = x => {
+    const m = /^([a-z]+)-(\d+)$/.exec(x.pos), s = m && STAGES.find(s => s.id === m[1]), k = s?.cards[m[2] - 1], st = x.data.s || {};
+    if (!k) return [STAGES.every(s => st.done?.[s.id]) ? 'خلّص المراحل كلها' : 'في صفحة المراحل', ''];
+    const t = new Set(st.tick?.[`${m[1]}-${m[2] - 1}`] || []), n = (k.do || []).length, j = (k.do || []).findIndex((_, i) => !t.has(i));
+    return [`${s.t}، كارت ${m[2]} من ${s.cards.length}`, !n ? 'كارت قراية' : j < 0 ? 'خلّص خطوات الكارت ده' : `واقف على رقم ${j + 1} من ${n}`];
+  };
+  const head = () => {
+    if (!seats?.length) return top.replaceChildren(el('b', {}, bad || (seats ? 'أحمد لسه ما فتحش الصفحة' : 'ثانية واحدة')));
+    const x = seat(), on = !x.away && Date.now() + skew - Date.parse(x.seen) < 7e4, [a, b] = where(x), g = { claude: 'راح Claude', wa: 'راح WhatsApp' }[x.data.went];
+    top.replaceChildren(...[el('div.wl', {}, el('b' + (on ? '.on' : ''), {}, bad || (on ? 'أحمد فاتح الصفحة دلوقتي' : g ? `أحمد ${g} ${since(x.seen)}` : `أحمد مش فاتحها. آخر مرة ${since(x.seen)}`)), el('p', {}, a + (b ? '، ' + b : '') + '.'), el('p.ws', {}, `${x.pos === 'home' ? 'هنا' : 'على الكارت ده'} ${since(x.pos_at)}`)),
+      (free || hold) && el('button.wg', { type: 'button', onclick: () => { free = hold = false; drawn = ''; show() } }, 'ارجع لمكان أحمد'),
+      !free && !hold && seats.length > 1 && el('button.wg.alt', { type: 'button', onclick: () => { pickd = seats[(seats.indexOf(x) + 1) % seats.length].device; mem('first-client-seat', pickd); drawn = ''; show() } }, 'شوف الجهاز التاني')].filter(Boolean));
+  };
+  const show = () => {
+    head(); if (!seats) return;
+    if (!seats.length) return app.replaceChildren(el('div.wrap.none', {}, el('h1.ct', {}, 'مستنيين أحمد'), el('p.cp', {}, 'أول ما يفتح اللينك بتاعه هتشوف هنا نفس اللي قدامه.'), el('p.cp', {}, 'لو الصفحة مفتوحة عنده من قبل كده، يقفلها ويفتحها تاني مرة واحدة.')));
+    if (free) return;
+    const x = seat(), now = JSON.stringify([x.device, x.pos, x.data.s, x.data.open]), y = scrollY, first = !drawn || at !== x.pos;
+    if (now !== drawn) { drawn = now; adopt(JSON.parse(JSON.stringify(x.data.s || {}))); at = x.pos; document.body.classList.toggle('calm', !first); route(); const d = document.querySelectorAll('#app details'); (x.data.open || []).forEach(j => { if (d[j]) d[j].open = true }); scrollTo(0, first ? 0 : y); if (first) saw = null }
+    if (!hold && x.data.see !== saw) { saw = x.data.see; const e = document.querySelectorAll('.do')[saw]; e ? e.scrollIntoView({ block: 'center' }) : scrollTo(0, 0) }
+  };
+  const poll = async () => {
+    if (!document.hidden) try {
+      const r = await rpc('watch', { k: WK, mine: mem('first-client-dev') }), j = await r.json();
+      if (!r.ok) bad = j?.message === 'no_key' ? 'اللينك ده ناقص. افتحه زي ما اتبعت لك.' : 'فيه عطل. بجرّب تاني.'; else { bad = ''; seats = j.seats; skew = Date.parse(j.now) - Date.now() }
+      show();
+    } catch { bad = 'مفيش نت. بجرّب تاني.'; head() }
+    clearTimeout(poll.t); poll.t = setTimeout(poll, 4000);
+  };
+  app.addEventListener('click', e => { if (seats?.length && e.target.closest('button,a,summary,label,textarea')) { free = true; head() } }, true);
+  for (const k of ['touchmove', 'wheel']) addEventListener(k, () => { if (seats?.length && !hold) { hold = true; head() } }, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { clearTimeout(poll.t); poll() } });
+  head(); poll();
+}
+
 // أول ما اللينك يتفتح يدخل على الكارت اللي واقف فيه
-{ const i = nowStage(), m = /^#([a-z]+)-(\d+)$/.exec(location.hash); if (i >= 0 && location.hash !== '#home' && !(m && canOpen(ids.indexOf(m[1])))) history.replaceState(null, '', `#${ids[i]}-${maxCard(i) + 1}`) }
-route();
+if (WATCH) watch(); else {
+  const i = nowStage(), m = /^#([a-z]+)-(\d+)$/.exec(location.hash); if (i >= 0 && location.hash !== '#home' && !(m && canOpen(ids.indexOf(m[1])))) history.replaceState(null, '', `#${ids[i]}-${maxCard(i) + 1}`);
+  route();
+}
 }
 </script>
 </body>
