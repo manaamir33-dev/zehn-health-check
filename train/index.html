@@ -103,7 +103,12 @@ const str = v => typeof v === 'string' ? v : '';
 const KEY = 'first-client-2', fresh = () => ({ v: 2, steps: {}, sent: 0 });
 let S = fresh(), tab = null;
 const adopt = s => { S = { ...fresh(), ...s }; S.steps ||= {} };
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (s?.steps) adopt(s) } catch {}
+try {
+  const s = JSON.parse(localStorage.getItem(KEY)), o = JSON.parse(localStorage.getItem('first-client'));
+  if (s?.steps) adopt(s);
+  // اللي كان عدّى خطوات في أول نسخة: نفس الخطوات اتزقت واحدة
+  else if (o?.steps) for (const [n, k] of [[1, 'q1'], [2, 'sum'], [3, 'who'], [4, 'idea'], [5, 'pick']]) if (o.steps[n]?.done) S.steps[n + 1] = { done: true, code: true, res: o.steps[n].work?.[k] || '' };
+} catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch {} };
 const ALL = STEPS.map((_, i) => i + 1), LAST = STEPS.length, st = n => (S.steps[n] ??= {});
 const done = n => !!S.steps[n]?.done, open = n => n === 1 || done(n) || done(n - 1);
@@ -236,6 +241,8 @@ function work(n, box) {
     el('div.part', {}, el('h2', {}, 'هتعدّي لما'), list(s.crit)), gate, slot);
   if (x.code || x.done) win();
 }
+// أول ما اللينك يتفتح يدخل على شغل الخطوة اللي واقف فيها
+if (!location.hash) { const now = ALL.find(n => !done(n)); if (now) history.replaceState(null, '', '#step-' + now) }
 route();
 }
 </script>
